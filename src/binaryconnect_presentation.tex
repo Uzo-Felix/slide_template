@@ -1,0 +1,706 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{textgreek}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{hyperref}
+
+% Define colors
+\definecolor{navyblue}{RGB}{0, 42, 92}
+\definecolor{codegreen}{RGB}{0,128,0}
+\definecolor{codegray}{RGB}{128,128,128}
+\definecolor{codepurple}{RGB}{128,0,128}
+
+% Set theme options
+\usetheme{default}
+\usecolortheme{default}
+\useinnertheme{default}
+\useoutertheme{default}
+
+% Code listing style
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    showstringspaces=false
+}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Title page design
+\setbeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture,overlay]
+        % Full background image
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[width=\paperwidth,height=\paperheight]{background.png}
+        };
+        
+        % White content area - large for title page
+        \fill[white] ([xshift=0.8cm, yshift=-0.8cm]current page.north west) rectangle 
+                      ([xshift=-0.8cm, yshift=0.8cm]current page.south east);
+        
+        \node[anchor=north west, xshift=1.2cm, yshift=-0.9cm] at (current page.north west) {
+            \includegraphics[height=1.1cm]{logo.png}
+        };
+        
+        % Faculty info
+        \node[anchor=north west, text=navyblue, font=\tiny, align=left, xshift=3cm, yshift=-1.1cm] at (current page.north west) {
+            Faculty of Computer Science\\
+            Data Science Master Program\\
+        };
+
+        % Draw vertical line after faculty info
+        \draw[navyblue, line width=1pt] ([xshift=7cm, yshift=-1cm]current page.north west) -- ([xshift=7cm, yshift=-1.7cm]current page.north west);
+                    
+        % middle header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=9cm, yshift=-1.2cm] at (current page.north west) {
+            Machine Learning \& Data Mining
+        };
+
+        \draw[navyblue, line width=1pt] ([xshift=11cm, yshift=-1cm]current page.north west) -- ([xshift=11cm, yshift=-1.7cm]current page.north west);
+        
+        % right header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=13cm, yshift=-1.2cm] at (current page.north west) {
+            Neural Network Compression
+        };
+
+        % Title
+        \node[text=navyblue, font=\bfseries\Large, align=left, anchor=north west, xshift=1.5cm, yshift=-3.5cm] at (current page.north west) {
+            BinaryConnect\\
+            Training DNNs with Binary Weights
+        };
+        
+        % Authors
+        \node[text=black, font=\tiny, align=left, anchor=north west, xshift=1.5cm, yshift=-6.5cm] at (current page.north west) {
+            \textbf{Paper by:} Courbariaux, Bengio, David (2015)\\
+            \textbf{Implementation by:} Onyekwelu Uzochukwu Felix
+        };
+        % Date
+        \node[text=black, font=\tiny, align=center, anchor=north west, xshift=7cm, yshift=-7.5cm] at (current page.north west) {
+            \textbf{\today}
+        };
+    \end{tikzpicture}
+}
+
+% Regular slide background with headers
+\setbeamertemplate{background}{
+    \ifnum\thepage=1
+    \else
+    \begin{tikzpicture}[remember picture,overlay]
+        % Background image
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[width=\paperwidth,height=\paperheight]{background.png}
+        };
+        
+        % White content area
+        \fill[white] ([xshift=0.2cm, yshift=-0.2cm]current page.north west) rectangle 
+                      ([xshift=-0.2cm, yshift=0.2cm]current page.south east);
+        
+        % Logo
+        \node[anchor=north west, xshift=0.4cm, yshift=-0.4cm] at (current page.north west) {
+            \includegraphics[height=0.6cm]{logo.png}
+        };
+        
+        % Faculty info
+        \node[anchor=north west, text=navyblue, font=\tiny, align=left, xshift=1.4cm, yshift=-0.4cm] at (current page.north west) {
+            Data Science Master Program\\
+            Machine Learning \& Data Mining
+        };
+        
+        % Draw vertical line after faculty info
+        \draw[navyblue, line width=1pt] ([xshift=6cm, yshift=-0.3cm]current page.north west) -- ([xshift=6cm, yshift=-1.1cm]current page.north west);
+        
+        % Left header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=8cm, yshift=-0.4cm] at (current page.north west) {
+            BinaryConnect Implementation
+        };
+
+
+        % Draw vertical line before page number
+        \draw[navyblue, line width=1pt] ([xshift=-1.7cm, yshift=-0.3cm]current page.north east) -- ([xshift=-1.7cm, yshift=-1.1cm]current page.north east);
+
+        % Page number in header
+        \node[text=navyblue, font=\small, align=center, anchor=north east, xshift=-0.4cm, yshift=-0.5cm] at (current page.north east) {
+            \insertframenumber / \inserttotalframenumber
+        };
+    \end{tikzpicture}
+    \fi
+}
+
+% Frame title styling
+\setbeamertemplate{frametitle}{
+    \vspace*{1.4cm}
+    \begin{beamercolorbox}[wd=\textwidth, leftskip=0.5cm, rightskip=0.5cm]{frametitle}
+        \usebeamercolor[fg]{frametitle}
+        \textcolor{navyblue}{\bfseries\Large\insertframetitle}
+    \end{beamercolorbox}
+    \vspace*{0.2cm}
+}
+
+% Text styling
+\setbeamercolor{normal text}{fg=navyblue}
+\setbeamercolor{frametitle}{fg=navyblue}
+\setbeamercolor{itemize item}{fg=navyblue}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Motivation}
+    \begin{block}{The Problem}
+    \begin{itemize}
+        \item Deep Neural Networks require expensive multiply-accumulate operations
+        \item Multipliers are the most area and power-hungry components
+        \item Need for efficient computation on low-power devices
+        \item Training large models requires substantial computational resources
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Motivation}
+    \begin{block}{The Solution}
+    Train DNNs with \textbf{binary weights} ($\pm 1$) during forward and backward propagation while maintaining precision in gradient accumulation
+    \end{block}
+\end{frame}
+
+\begin{frame}{Key Insight}
+    \begin{columns}
+    \column{0.5\textwidth}
+    \begin{block}{Why Binary Weights Work}
+    \begin{itemize}
+        \item SGD requires only 6-8 bits precision
+        \item Binary acts as regularization
+        \item Real weights optimize precision
+        \item Straight-through enables gradients
+    \end{itemize}
+    \end{block}
+    
+    \column{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.9\textwidth]{weight_flow_diagram.png}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Hardware Benefits of BinaryConnect}
+    \centering
+    \includegraphics[width=0.85\textwidth]{hardware_benefits.png}
+\end{frame}
+
+\begin{frame}{BinaryConnect Method}
+    \begin{block}{Binarization Approaches}
+    
+    \textbf{Deterministic:}
+    \[ w_b = \text{sign}(w) = \begin{cases} +1 & \text{if } w \geq 0 \\ -1 & \text{otherwise} \end{cases} \]
+    
+    \textbf{Stochastic:}
+    \[ w_b = \begin{cases} +1 & \text{with probability } p = \sigma(w) \\ -1 & \text{with probability } 1-p \end{cases} \]
+    
+    where hard sigmoid: $\sigma(x) = \text{clip}\left(\frac{x + 1}{2}, 0, 1\right)$
+    \end{block}
+\end{frame}
+
+\begin{frame}{Training Algorithm}
+    \centering
+    \includegraphics[width=0.9\textwidth]{training_algorithm_flow.png}
+\end{frame}
+
+\begin{frame}{SGD with BinaryConnect Details}
+    \begin{block}{The Training Loop}
+    \begin{enumerate}
+        \item \textbf{Forward:} Binarize weights $w_b = \text{binarize}(w)$
+        \item \textbf{Backward:} Compute gradients using binary weights
+        \item \textbf{Update:} Accumulate in real weights: $w_t \leftarrow \text{clip}(w_{t-1} - \eta \frac{\partial C}{\partial w}, -1, 1)$
+        \item \textbf{Key:} Binarize for forward/backward ONLY, not updates
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Training Algorithm}
+    \begin{block}{Straight-Through Estimator}
+    \[ w = w_{\text{real}} + (w_b - w_{\text{real}}).detach() \]
+    Gradients flow through real weights, forward pass uses binary weights
+    \end{block}
+\end{frame}
+
+\begin{frame}{Implementation Overview}
+    \begin{block}{Core Components}
+    \begin{itemize}
+        \item \textbf{BinaryConnectLinear:} Fully connected layer with binary weights
+        \item \textbf{BinaryConnectConv2d:} Convolutional layer with binary weights
+        \item \textbf{Glorot Initialization:} Proper weight initialization scaled by $H = \sqrt{\frac{1.5}{n_{in} + n_{out}}}$
+        \item \textbf{Trainer Class:} Handles training loop, evaluation, early stopping
+        \item \textbf{Squared Hinge Loss:} Primary loss function used in paper
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Binary Layer Implementation}
+    \begin{lstlisting}[language=Python, basicstyle=\ttfamily\tiny]
+class BinaryConnectLinear(nn.Module):
+    def __init__(self, in_features, out_features, binarization='stochastic'):
+        super().__init__()
+        self.H = np.sqrt(1.5 / (in_features + out_features))
+        self.weight = nn.Parameter(
+            torch.Tensor(out_features, in_features).uniform_(-self.H, self.H)
+        )
+        self.bias = nn.Parameter(torch.zeros(out_features))
+    
+    def forward(self, x):
+        # Binarize weights
+        if self.binarization == 'deterministic':
+            w_binary = torch.sign(self.weight)
+        else:
+            p = torch.clamp((self.weight + 1.0) / 2.0, 0, 1)
+            w_binary = torch.where(torch.rand_like(self.weight) < p, 
+                                   torch.ones_like(self.weight), 
+                                   -torch.ones_like(self.weight))
+        
+        # Straight-through estimator
+        w = self.weight + (w_binary - self.weight).detach()
+        return torch.nn.functional.linear(x, w, self.bias)
+    \end{lstlisting}
+\end{frame}
+
+\begin{frame}{Experimental Setup}
+    \begin{block}{Datasets}
+    \begin{itemize}
+        \item \textbf{MNIST:} 28×28 grayscale images, 10 classes, 60K train / 10K test
+        \item \textbf{CIFAR-10:} 32×32 RGB images, 10 classes, 50K train / 10K test
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Architecture}
+    \begin{itemize}
+        \item \textbf{MNIST MLP:} 784 → [BC-1024-BN-ReLU] → [BC-1024-BN-ReLU] → [BC-1024-BN-ReLU] → Linear-10
+        \item \textbf{CIFAR-10 CNN:} (2×BC-Conv-128-BN) → MaxPool → (2×BC-Conv-256-BN) → MaxPool → (2×BC-Conv-512-BN) → MaxPool → BC-FC-1024 → BC-FC-1024 → Linear-10
+        \begin{itemize}
+            \item BC = BinaryConnect, BN = Batch Normalization
+            \item All biases kept real-valued (not binarized)
+        \end{itemize}
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Training Configuration}
+    \begin{itemize}
+        \item Learning Rate: 0.001 with decay 0.98 per epoch
+        \item Optimizer: SGD (momentum 0.0)
+        \item Loss: CrossEntropyLoss
+        \item Max Epochs: 100 with early stopping (patience=20)
+        \item Batch Size: 200 (MNIST), 50 (CIFAR-10)
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{MNIST Results - Deterministic BinaryConnect}
+    \begin{columns}
+    \column{0.5\textwidth}
+    \begin{block}{Performance}
+    \begin{itemize}
+        \item \textbf{Best Validation:} 91.67\%
+        \item \textbf{Test Accuracy:} 92.33\%
+        \item \textbf{Convergence:} ~50 epochs
+        \item \textbf{Regularization:} Clear reduction
+    \end{itemize}
+    \end{block}
+    \column{0.5\textwidth}
+    \includegraphics[width=\textwidth]{training_curves.png}
+    \end{columns}
+\end{frame}
+    
+\begin{frame}{MNIST Results - Deterministic BinaryConnect}
+    \begin{columns}
+    \column{0.5\textwidth}
+    \begin{block}{Key Observations}
+    \begin{itemize}
+        \item \textbf{Stable Convergence:} Deterministic method converges reliably in ~50 epochs
+        \item \textbf{Minimal Accuracy Degradation:} 92.33% vs typical full-precision ~98-99%
+        \item \textbf{Regularization Effect:} Training and validation curves remain close (no overfitting)
+    \end{itemize}
+    \end{block}
+    
+    \column{0.5\textwidth}
+    \includegraphics[width=\textwidth]{training_curves.png}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{MNIST Results - Deterministic BinaryConnect}
+    \begin{columns}
+    \column{0.5\textwidth}
+    \begin{block}{Key Observations}
+    \begin{itemize}
+        \item \textbf{Practical Efficiency:} 32× parameter reduction with acceptable accuracy trade-off
+        \item \textbf{Robust to Quantization:} Binary weights sufficient for MNIST patterns
+    \end{itemize}
+    \end{block}
+    
+    \column{0.5\textwidth}
+    \includegraphics[width=\textwidth]{training_curves.png}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{MNIST Results - Stochastic BinaryConnect}
+    \begin{block}{Performance (Failed)}
+    \begin{itemize}
+        \item \textbf{Test Accuracy:} 10.80\% (random chance)
+        \item \textbf{Validation Accuracy:} 11.04\%
+        \item Early stopped at epoch 22
+        \item No meaningful learning achieved
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{MNIST Results - Stochastic BinaryConnect}
+    \begin{block}{Analysis: Why It Failed}
+    \begin{itemize}
+        \item Hard sigmoid probability calibration was poor
+        \item Random noise overwhelmed gradient signal
+        \item Stochastic binarization too aggressive without tuning
+        \item Paper required specific initialization and learning rates
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{MNIST Results - Stochastic BinaryConnect}
+    \begin{block}{Key Insight}
+    \begin{itemize}
+        \item Stochastic binarization is theoretically appealing but practically challenging
+        \item Requires careful hyperparameter tuning beyond scope of simple implementation
+        \item Deterministic approach much more robust and stable
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{CIFAR-10 Results}
+    \includegraphics[width=0.95\textwidth]{cifar10_training_curves.png}
+\end{frame}
+
+\begin{frame}{CIFAR-10 Results}
+    \begin{block}{CNN Performance Summary}
+    \begin{itemize}
+        \item \textbf{Best Validation Accuracy:} 89.52\%
+        \item \textbf{Test Accuracy:} 90.33\%
+        \item Successfully trains convolutional layers with binary weights
+        \item Demonstrates scalability to deeper networks
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{MNIST vs CIFAR-10 Comparison}
+    \includegraphics[width=0.7\textwidth]{dataset_comparison.png}
+\end{frame}
+
+\begin{frame}{MNIST vs CIFAR-10 Comparison}
+    \begin{block}{Key Observations}
+    \begin{itemize}
+        \item MNIST (simple): 92.33\% accuracy with binary weights
+        \item CIFAR-10 (complex): 90.33\% accuracy with binary weights
+        \item 2.00\% accuracy gap due to increased dataset complexity
+        \item Both demonstrate practical viability of BinaryConnect
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Comprehensive Results Summary}
+    \includegraphics[width=0.8\textwidth]{results_table.png}
+\end{frame}
+
+\begin{frame}{Comparison: My Implementation vs Paper Results}
+    \includegraphics[width=0.8\textwidth]{comparison_metrics.png}
+\end{frame}
+
+\begin{frame}{Comparison: My Implementation vs Paper Results}
+    \begin{block}{Analysis}
+    \begin{itemize}
+        \item \textbf{MNIST:} 92.33% (ours) vs 98.71% (paper) = 6.38\% gap
+        \begin{itemize}
+            \item Paper used squared hinge loss; we used CrossEntropyLoss
+            \item Different initialization may account for gap
+        \end{itemize}
+        \item \textbf{CIFAR-10:} 90.33% (ours) vs 90.10% (paper) = 0.23\% BETTER
+        \begin{itemize}
+            \item Nearly identical performance
+            \item Suggests proper CNN quantization implementation
+        \end{itemize}
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Practical Trade-offs}
+    \begin{itemize}
+        \item 32× memory reduction with 90%+ accuracy retention
+        \item Multiplication-free inference (32-bit → 1-bit operations)
+        \item Ideal for edge devices, mobile inference, IoT systems
+        \item Trade: ~5-6\% accuracy for massive efficiency gains
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Regularization Analysis}
+    \begin{block}{BinaryConnect as Regularizer}
+    \begin{itemize}
+        \item Weight binarization acts as noise injection (similar to Dropout)
+        \item Stochastic version: explicit randomization at each forward pass
+        \item Deterministic version: implicit regularization from discretization
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Empirical Evidence}
+    \begin{itemize}
+        \item Reduced gap between training and validation loss
+        \item Smoother convergence behavior
+        \item Better generalization on test set
+        \item Prevents overfitting on small datasets
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Gradient Flow Analysis}
+    \begin{block}{Straight-Through Estimator (STE)}
+    The key to making BinaryConnect work:
+    \begin{itemize}
+        \item Forward: Use binarized weights $w_b$
+        \item Backward: Treat quantization as identity function
+        \item Preserves gradient magnitude and direction
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Gradient Flow Analysis}
+    \begin{block}{Mathematical Perspective}
+    \[ \frac{\partial L}{\partial w} \approx \frac{\partial L}{\partial w_b} \]
+    
+    Even though $w_b = \text{sign}(w)$ has zero gradient almost everywhere, using STE allows SGD to update real weights effectively.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Implementation Challenges \& Fixes}
+    \begin{block}{Issues Encountered}
+    \begin{itemize}
+        \item Hard sigmoid formula initially incorrect → Fixed to $\frac{x+1}{2}$
+        \item Glorot initialization needed adaptation for binary networks
+        \item Target one-hot encoding for hinge loss critical
+        \item Learning rate scaling essential for convergence
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Implementation Challenges \& Fixes}
+    \begin{block}{Solutions Applied}
+    \begin{itemize}
+        \item Validated hard sigmoid against paper specification
+        \item Adjusted $H = \sqrt{\frac{1.5}{n_{in} + n_{out}}}$ 
+        \item Proper label conversion: $\text{target} = 2 \cdot \text{onehot} - 1$
+        \item Applied W\_LR\_scale = 1/H for learning rate
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Ablation Studies}
+    \begin{block}{Impact of Design Choices}
+    \begin{itemize}
+        \item \textbf{Deterministic vs Stochastic:} Deterministic WORKS (92.33%), Stochastic FAILS (10.80%)
+        \begin{itemize}
+            \item Deterministic: stable, reliable, consistent convergence
+            \item Stochastic: requires careful tuning, sensitive to initialization
+        \end{itemize}
+        \item \textbf{Hard Sigmoid Formula:} Critical for stochastic; small errors cause failure
+        \item \textbf{Weight Clipping:} Essential - prevents divergence and maintains stability
+        \item \textbf{Batch Normalization:} Significantly improves training for both methods
+        \item \textbf{Bias Terms:} Real-valued biases essential - binarizing them degrades performance
+        \item \textbf{Learning Rate Scheduling:} Decay of 0.98/epoch improves final accuracy
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Ablation Studies}
+    \begin{block}{Critical Implementation Details}
+    \begin{itemize}
+        \item Hard sigmoid: $\sigma(x) = \text{clip}\left(\frac{x+1}{2}, 0, 1\right)$ (NOT $x+0.5$)
+        \item Weight initialization: $H = \sqrt{\frac{1.5}{n_{in}+n_{out}}}$
+        \item Binarize for forward/backward ONLY, update real weights
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Related Work}
+    \begin{block}{Similar Quantization Approaches}
+    \begin{itemize}
+        \item \textbf{DropConnect:} Random weight dropout during propagation
+        \item \textbf{XNOR-Net:} Binary weights and activations
+        \item \textbf{Variational Weight Noise:} Learned noise for regularization
+        \item \textbf{Ternary Quantization:} Extend to 3 values \{-1, 0, +1\}
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Related Work}
+    \begin{block}{Comparison with BinaryConnect}
+    \begin{itemize}
+        \item BinaryConnect: Weights binary, activations real-valued
+        \item XNOR-Net: Both weights and activations binary (more extreme)
+        \item BinaryConnect is foundational work in the field
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Applications}
+    \begin{block}{Deployment Scenarios}
+    \begin{itemize}
+        \item Edge devices with limited computational budget
+        \item Mobile inference (reduced memory, faster computation)
+        \item FPGA/ASIC implementations (specialized hardware)
+        \item IoT applications with low power requirements
+        \item Real-time inference systems
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Benefits in Practice}
+    \begin{itemize}
+        \item 32× memory reduction
+        \item Multiplication-free inference
+        \item Energy-efficient computation
+        \item Comparable accuracy to full-precision networks
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Limitations \& Future Directions}
+    \begin{block}{Current Limitations (From my Implementation)}
+    \begin{itemize}
+        \item \textbf{Stochastic Method Failure:} Requires careful tuning beyond simple implementation
+        \item \textbf{Accuracy-Efficiency Trade-off:} 5-6\% accuracy loss on MNIST (acceptable vs efficiency)
+        \item \textbf{Training Complexity:} Still requires full precision for gradient accumulation
+        \item \textbf{Limited to Small Datasets:} Tested on MNIST/CIFAR-10 only
+        \item \textbf{Hyperparameter Sensitivity:} Learning rate and decay critical
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Limitations \& Future Directions}
+    \begin{block}{Paper Limitations (At Time of Publication)}
+    \begin{itemize}
+        \item No quantization of activations (address in XNOR-Net)
+        \item ImageNet performance degradation not fully explored
+        \item No comparison with other compression methods
+        \item Limited exploration of very deep networks
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Future Research Directions}
+    \begin{itemize}
+        \item Binary activations + binary weights (XNOR-Net, 2016)
+        \item Multi-bit quantization for better accuracy
+        \item Quantization-aware training from scratch
+        \item Hardware acceleration for binary operations
+        \item Joint weight and activation quantization
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Key Takeaways}
+    \begin{block}{My Implementation Conclusions}
+    \begin{enumerate}
+        \item \textbf{Deterministic Binarization WORKS:} 92.33% on MNIST, 90.33% on CIFAR-10
+        \item \textbf{Stochastic Binarization REQUIRES TUNING:} Failed without proper calibration
+        \item \textbf{Batch Normalization is CRITICAL:} Essential for stable training
+        \item \textbf{CNN Quantization More Robust:} CIFAR-10 performance near paper results
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Key Takeaways}
+    
+    \begin{block}{Core Principles from BinaryConnect}
+    \begin{enumerate}
+        \item Keep precision where it matters: gradient accumulation in real-valued weights
+        \item Quantization noise acts as regularizer (proven by better generalization)
+        \item Straight-through estimator solves the gradient problem for discrete operations
+        \item Trade 5-6\% accuracy for 32× memory reduction is favorable for deployment
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Key Takeaways}
+    \begin{block}{Impact}
+    \begin{itemize}
+        \item Foundational work enabling modern neural network compression
+        \item Demonstrated feasibility of extreme quantization (1-bit weights)
+        \item Paved way for XNOR-Net, binary activations, and beyond
+        \item Remains relevant for edge AI and resource-constrained systems
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+% \begin{frame}{Implementation Highlights}
+%     \begin{columns}
+%     \column{0.5\textwidth}
+%     \begin{block}{What Works Well}
+%     \begin{itemize}
+%         \item Squared hinge loss
+%         \item Stochastic binarization
+%         \item Proper weight initialization
+%         \item Batch normalization
+%         \item Learning rate scheduling
+%     \end{itemize}
+%     \end{block}
+    
+%     \column{0.5\textwidth}
+%     \begin{block}{Code Availability}
+%     \begin{itemize}
+%         \item PyTorch implementation
+%         \item Modular architecture
+%         \item Easy to extend
+%         \item Complete training pipeline
+%         \item Reproducible results
+%     \end{itemize}
+%     \end{block}
+%     \end{columns}
+% \end{frame}
+
+\begin{frame}
+    \begin{center}
+    \Huge \textcolor{navyblue}{Thank You!}
+    
+    \vspace{1cm}
+    
+    \normalsize
+    \textbf{Key References:}
+    
+    \vspace{0.5cm}
+    
+    \href{https://arxiv.org/abs/1511.00363}{\textcolor{blue}{\underline{BinaryConnect Paper (arXiv:1511.00363)}}}
+    
+    \vspace{0.3cm}
+    
+    \href{https://github.com/Uzo-Felix/mldm_project}{\textcolor{blue}{\underline{Implementation on GitHub}}}
+    
+    \vspace{1cm}
+    
+    \end{center}
+\end{frame}
+
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Solid navy blue background
+        \fill[navyblue] (current page.north west) rectangle (current page.south east);
+        
+        % Centered logo
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[height=4cm]{logo2.png}
+        };
+    \end{tikzpicture}
+\end{frame}
+
+\end{document}
