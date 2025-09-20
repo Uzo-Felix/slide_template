@@ -1,0 +1,842 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{textgreek}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+% Define colors
+\definecolor{navyblue}{RGB}{0, 42, 92}
+\definecolor{codegreen}{RGB}{0,128,0}
+\definecolor{codegray}{RGB}{128,128,128}
+\definecolor{codepurple}{RGB}{128,0,128}
+
+% Set theme options
+\usetheme{default}
+\usecolortheme{default}
+\useinnertheme{default}
+\useoutertheme{default}
+
+% Code listing style
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    showstringspaces=false
+}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Title page design
+\setbeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture,overlay]
+        % Full background image
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[width=\paperwidth,height=\paperheight]{background.png}
+        };
+        
+        % White content area - large for title page
+        \fill[white] ([xshift=0.8cm, yshift=-0.8cm]current page.north west) rectangle 
+                      ([xshift=-0.8cm, yshift=0.8cm]current page.south east);
+        
+        \node[anchor=north west, xshift=1.2cm, yshift=-0.9cm] at (current page.north west) {
+            \includegraphics[height=1.1cm]{logo.png}
+        };
+        
+        % Faculty info
+        \node[anchor=north west, text=navyblue, font=\tiny, align=left, xshift=3cm, yshift=-1.1cm] at (current page.north west) {
+            Faculty of Computer Science\\
+            Data Science Master Program\\
+            Research Seminar
+        };
+
+        % Draw vertical line after faculty info
+        \draw[navyblue, line width=1pt] ([xshift=7cm, yshift=-1cm]current page.north west) -- ([xshift=7cm, yshift=-1.7cm]current page.north west);
+                    
+        % middle header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=9cm, yshift=-1.2cm] at (current page.north west) {
+            Geospatial Data Visualization
+        };
+
+        \draw[navyblue, line width=1pt] ([xshift=11cm, yshift=-1cm]current page.north west) -- ([xshift=11cm, yshift=-1.7cm]current page.north west);
+        
+                % left header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=13cm, yshift=-1.2cm] at (current page.north west) {
+            Isoline Construction
+        };
+
+        % Title
+        \node[text=navyblue, font=\bfseries\Large, align=left, anchor=north west, xshift=1.5cm, yshift=-3.5cm] at (current page.north west) {
+            Implementation of an Isoline\\
+            Construction Method for\\
+            Geospatial Data
+        };
+        
+        % Subtitle
+        \node[text=navyblue, font=\small, align=left, anchor=north west, xshift=1.5cm, yshift=-5.5cm] at (current page.north west) {
+            Based on: Efficient Isolines Construction\\
+            for Visualization of Gridded Georeferenced Data
+        };
+        
+        % Authors
+        \node[text=black, font=\tiny, align=left, anchor=north west, xshift=1.5cm, yshift=-7cm] at (current page.north west) {
+            \textbf{Presented by:} Onyekwelu Uzochukwu Felix\\
+            \textbf{Based on papers by:} Rodriges et al. \& Zalipynis et al.
+        };
+        % Date
+        \node[text=black, font=\tiny, align=center, anchor=north west, xshift=7cm, yshift=-7.8cm] at (current page.north west) {
+            \textbf{\today}
+        };
+    \end{tikzpicture}
+}
+
+% Regular slide background with headers
+\setbeamertemplate{background}{
+    \ifnum\thepage=1
+    \else
+    \begin{tikzpicture}[remember picture,overlay]
+        % Background image
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[width=\paperwidth,height=\paperheight]{background.png}
+        };
+        
+        % White content area
+        \fill[white] ([xshift=0.2cm, yshift=-0.2cm]current page.north west) rectangle 
+                      ([xshift=-0.2cm, yshift=0.2cm]current page.south east);
+        
+        % Logo
+        \node[anchor=north west, xshift=0.4cm, yshift=-0.4cm] at (current page.north west) {
+            \includegraphics[height=0.6cm]{logo.png}
+        };
+        
+        % Faculty info
+        \node[anchor=north west, text=navyblue, font=\tiny, align=left, xshift=1.4cm, yshift=-0.4cm] at (current page.north west) {
+            Faculty of Computer Science\\
+            Data Science Master Program
+        };
+        
+        % Draw vertical line after faculty info
+        \draw[navyblue, line width=1pt] ([xshift=6cm, yshift=-0.3cm]current page.north west) -- ([xshift=6cm, yshift=-1.1cm]current page.north west);
+        
+        % Left header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=8cm, yshift=-0.4cm] at (current page.north west) {
+            Isoline Construction
+        };
+
+        % % Draw vertical line between headers
+        % \draw[navyblue, line width=1pt] ([xshift=13.5cm, yshift=-0.3cm]current page.north west) -- ([xshift=13.5cm, yshift=-1.1cm]current page.north west);
+
+        % % Right header
+        % \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=16cm, yshift=-0.5cm] at (current page.north west) {
+        %     Research Seminar
+        % };
+
+        % Draw vertical line before page number
+        \draw[navyblue, line width=1pt] ([xshift=-1.7cm, yshift=-0.3cm]current page.north east) -- ([xshift=-1.7cm, yshift=-1.1cm]current page.north east);
+
+        % Page number in header
+        \node[text=navyblue, font=\small, align=center, anchor=north east, xshift=-0.4cm, yshift=-0.5cm] at (current page.north east) {
+            \insertframenumber / \inserttotalframenumber
+        };
+    \end{tikzpicture}
+    \fi
+}
+
+% Frame title styling
+\setbeamertemplate{frametitle}{
+    \vspace*{1.4cm}
+    \begin{beamercolorbox}[wd=\textwidth, leftskip=0.5cm, rightskip=0.5cm]{frametitle}
+        \usebeamercolor[fg]{frametitle}
+        \textcolor{navyblue}{\bfseries\Large\insertframetitle}
+    \end{beamercolorbox}
+    \vspace*{0.2cm}
+}
+
+% Text styling
+\setbeamercolor{normal text}{fg=navyblue}
+\setbeamercolor{frametitle}{fg=navyblue}
+\setbeamercolor{itemize item}{fg=navyblue}
+\setbeamercolor{block title}{fg=white,bg=navyblue}
+\setbeamercolor{block body}{fg=navyblue,bg=navyblue!10}
+
+\begin{document}
+
+\frame{\titlepage}
+
+% ==========================================
+% SECTION 1: INTRODUCTION - PROJECT GOAL
+% ==========================================
+
+\begin{frame}{Project Goal}
+    \begin{block}{Research Objective}
+    Implement and validate a complete pipeline for constructing isolines from regular gridded geospatial data in JavaScript
+    \end{block}
+    
+    \vspace{0.3cm}
+    
+    \begin{columns}
+    \column{0.5\textwidth}
+    \textbf{Core Components:}
+    \begin{itemize}
+    \item CONREC Algorithm
+    \item R-Tree Indexing
+    \item Segment Gluing
+    \end{itemize}
+    
+    \column{0.5\textwidth}
+    \textbf{Test Dataset:}
+    \begin{itemize}
+    \item ERA5 Reanalysis Data
+    \item Mean Sea Level Pressure
+    \item Copernicus Climate Data Store
+    \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Project Goal}
+    \begin{block}{Implementation Focus}
+    \begin{itemize}
+    \item Three-stage isoline construction method
+    \item JavaScript implementation for web-based visualization
+    \item Efficient processing of latitude-longitude gridded data
+    \item Performance validation with real climate data
+    \end{itemize}
+    \end{block}
+    
+    \vspace{0.3cm}
+    
+    \begin{block}{Research Seminar Deliverable}
+    Working JavaScript implementation of the complete three-stage pipeline
+    \end{block}
+\end{frame}
+
+% ==========================================
+% SECTION 2: PAPER SUMMARY
+% ==========================================
+
+\begin{frame}{Source Papers}
+    \begin{block}{Primary Reference}
+    \textbf{``Efficient Isolines Construction Method for Visualization of Gridded Georeferenced Data''}
+    \begin{itemize}
+    \item Authors: Rodriges et al.
+    \item Focus: Three-stage method for regular grids
+    \item Methodology: CONREC, R-Tree, Segment Gluing
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Source Papers}
+    \begin{block}{Additional Reference}
+    \textbf{``WebArrayDB: A Geospatial Array DBMS in Your Web Browser''}
+    \begin{itemize}
+    \item Authors: Zalipynis et al. (VLDB 2022)
+    \item Relevance: Web-based array data processing
+    \item Contribution: Potential integration for tiled data
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{What are Isolines?}
+    \begin{block}{Definition}
+    Isolines (or contour lines) are curves connecting points of equal value in a 2D scalar field
+    \end{block}
+    
+    \textbf{Common Applications:}
+    \begin{itemize}
+    \item Meteorology: isobars, isotherms
+    \item Topography: elevation contours
+    \item Oceanography: depth contours
+    \item General: any 2D scalar field
+    \end{itemize}
+    
+\end{frame}
+
+\begin{frame}{Isolines}
+\centering
+\includegraphics[width=0.9\textwidth, height=4.5cm]{images/isoline.png}
+\end{frame}
+
+\begin{frame}{The Three-Stage Method (Rodriges et al.)}
+    % \begin{columns}
+    % \column{0.5\textwidth}
+    \begin{block}{Stage 1: CONREC Algorithm}
+    \begin{itemize}
+    \item Process each grid cell
+    \item Generate isoline segments
+    \item Marching squares approach
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Stage 2: R-Tree Indexing}
+    \begin{itemize}
+    \item Spatial indexing
+    \item Efficient neighbor queries
+    \item Critical for large datasets
+    \end{itemize}
+    \end{block}
+    
+\end{frame}
+
+\begin{frame}{The Three-Stage Method (Rodriges et al.)}
+    \begin{block}{Stage 3: Segment Gluing}
+    \begin{itemize}
+    \item Connect segments
+    \item Handle topology
+    \item Produce final polylines
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Stage 1: CONREC Algorithm}
+    \begin{columns}
+    \column{0.5\textwidth}
+    \begin{block}{Key Concept}
+    For each grid cell with corners $(h_1, h_2, h_3, h_4)$, determine where isolevel $z$ intersects the cell edges
+    \end{block}
+    
+    \textbf{Steps:}
+    \begin{enumerate}
+    \item Check if isoline crosses cell
+    \item Find intersection points on edges
+    \item Connect points to form segments
+    \item Store segment endpoints
+    \end{enumerate}
+    
+    \column{0.5\textwidth}
+    \begin{center}
+    \begin{tikzpicture}[scale=1.2]
+        % Draw grid cell
+        \draw[thick] (0,0) rectangle (2,2);
+        
+        % Label corners
+        \node[below left] at (0,0) {$h_1$};
+        \node[below right] at (2,0) {$h_2$};
+        \node[above right] at (2,2) {$h_3$};
+        \node[above left] at (0,2) {$h_4$};
+        
+        % Draw isoline segment
+        \draw[very thick, red] (0,1) -- (1.5,2);
+        \fill[red] (0,1) circle (2pt);
+        \fill[red] (1.5,2) circle (2pt);
+        
+        \node[left, red] at (0,1) {\small $p_1$};
+        \node[above, red] at (1.5,2) {\small $p_2$};
+    \end{tikzpicture}
+    
+    \vspace{0.2cm}
+    \small Isoline segment in a grid cell
+    \end{center}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{CONREC Algorithm Details}
+    \begin{block}{Linear Interpolation}
+    If isoline level $z$ is between $h_1$ and $h_2$ on edge:
+    \[ x = x_1 + \frac{z - h_1}{h_2 - h_1}(x_2 - x_1) \]
+    \[ y = y_1 + \frac{z - h_1}{h_2 - h_1}(y_2 - y_1) \]
+    \end{block}
+\end{frame}
+
+\begin{frame}{CONREC Algorithm Details}
+    \begin{block}{16 Possible Cases}
+    Based on which corners are above/below the isoline level:
+    \begin{itemize}
+    \item No intersection: 0 or 4 corners above
+    \item Single segment: 1 or 3 corners above
+    \item Saddle point: 2 opposite corners above
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{16 possible cases}
+\centering
+\includegraphics[width=0.6\textwidth, height=4.5cm]{images/figure_conrec_marching_squares.pdf}
+\end{frame}
+
+\begin{frame}{Possible outcomes of plane and triangle intersection}
+\centering
+\includegraphics[width=0.5\textwidth, height=4.5cm]{images/conrec.png}
+\end{frame}
+
+\begin{frame}{Stage 2: R-Tree Spatial Indexing}
+    % \begin{columns}
+    % \column{0.5\textwidth}
+    \begin{block}{Why R-Tree?}
+    \begin{itemize}
+    \item Efficiently finds segments that are spatially close
+    \item Logarithmic query time: $O(\log n)$
+    \item Essential for large grids
+    \item Enables fast segment gluing
+    \end{itemize}
+    \end{block}
+    
+    \textbf{R-Tree Properties:}
+    \begin{itemize}
+    \item Balanced tree structure
+    \item Minimum bounding rectangles (MBR)
+    \item Dynamic insertion/deletion
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Stage 3: Segment Gluing}
+    \begin{block}{Objective}
+    Connect individual segments into continuous isoline polylines
+    \end{block}
+    
+    \begin{block}{Algorithm Steps}
+    \begin{enumerate}
+    \item Start with an unprocessed segment
+    \item Use R-Tree to find segments with matching endpoints (within tolerance $\epsilon$)
+    \item Connect matching segments
+    \item Mark segments as processed
+    \item Repeat until all segments are processed
+    \end{enumerate}
+    \end{block}
+    
+\end{frame}
+
+\begin{frame}{Stage 3: Segment Gluing}
+    \begin{block}{Tolerance Parameter}
+    \[ \text{distance}(p_1, p_2) < \epsilon \implies \text{endpoints match} \]
+    where $\epsilon$ accounts for numerical precision and grid resolution
+    \end{block}
+\end{frame}
+
+\begin{frame}{R-Tree building for segments}
+\centering
+\includegraphics[width=0.8\textwidth, height=4.5cm]{images/r-tree.png}
+\end{frame}
+
+\begin{frame}{Mathematical Formulation}
+    \begin{block}{Grid Cell Representation}
+    For a regular grid with spacing $\Delta x$ and $\Delta y$:
+    \[ h(x, y) = \text{height at position } (x, y) \]
+    \[ z = \text{isoline level} \]
+    \end{block}
+\end{frame}
+
+\begin{frame}{Mathematical Formulation}
+    \begin{block}{Edge Intersection Formula}
+    For edge from $(x_1, y_1, h_1)$ to $(x_2, y_2, h_2)$ where $h_1 \leq z \leq h_2$:
+    \[ t = \frac{z - h_1}{h_2 - h_1}, \quad t \in [0, 1] \]
+    \[ (x, y) = (x_1, y_1) + t \cdot [(x_2, y_2) - (x_1, y_1)] \]
+    \end{block}
+\end{frame}
+
+\begin{frame}{R-Tree Query Complexity}
+    \begin{block}{Spatial Query Performance}
+    \begin{itemize}
+    \item Range query: $O(\log n + k)$ where $k$ is result size
+    \item Nearest neighbor: $O(\log n)$
+    \item Insertion: $O(\log n)$
+    \item Better than grid-based methods for sparse data
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Memory Efficiency}
+    \[ \text{Space complexity: } O(n) \]
+    where $n$ is the number of segments
+    \end{block}
+\end{frame}
+
+% ==========================================
+% WebArrayDB Integration Potential
+% ==========================================
+
+\begin{frame}{WebArrayDB Integration (Zalipynis et al.)}
+    % \begin{columns}
+    % \column{0.5\textwidth}
+    \begin{block}{Key Concepts}
+    \begin{itemize}
+    \item In-browser array DBMS
+    \item Geospatial array processing
+    \item N-dimensional arrays
+    \item Relevant for tiled data
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{WebArrayDB Integration (Zalipynis et al.)}
+    
+    \begin{block}{Potential Synergy}
+    \begin{itemize}
+    \item Current: regular grids
+    \item Future: tiled/chunked data
+    \item WebArrayDB infrastructure
+    \item Large-scale browser viz
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{WebArrayDB and ArrayGIS Architectures}
+\centering
+\includegraphics[width=\textwidth, height=4.5cm]{images/webdb.png}
+\end{frame}
+
+% ==========================================
+% SECTION 3: IMPLEMENTATION PLAN
+% ==========================================
+
+\begin{frame}{Implementation Architecture}
+    \begin{block}{JavaScript Modules}
+    \begin{enumerate}
+    \item \textbf{Grid Data Parser}
+        \begin{itemize}
+        \item Load ERA5 NetCDF/GRIB data
+        \item Extract latitude-longitude grid
+        \item Convert to JavaScript arrays
+        \end{itemize}
+    
+    \item \textbf{CONREC Module}
+        \begin{itemize}
+        \item Implement cell-by-cell processing
+        \item Generate initial segments
+        \end{itemize}
+    \item \textbf{R-Tree Module}
+        \begin{itemize}
+        \item Use existing library (e.g., rbush)
+        \item Index segments by bounding box
+        \end{itemize}
+    
+    \item \textbf{Gluing Module}
+        \begin{itemize}
+        \item Connect segments into polylines and also handle topology
+        % \item Handle open and closed contours
+        \end{itemize}
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{CONREC Pseudocode}
+    \begin{block}{Algorithm}
+    \begin{algorithmic}[1]
+    \FOR{each isoline level $z$}
+        \FOR{each grid cell $(i, j)$}
+            \STATE Get corner heights $h_1, h_2, h_3, h_4$
+            \STATE Compute case index from corner comparisons to $z$
+            \IF{isoline crosses cell}
+                \STATE Compute edge intersection points
+                \STATE Create segment(s) with endpoints
+                \STATE Add segment(s) to collection
+            \ENDIF
+        \ENDFOR
+    \ENDFOR
+    \end{algorithmic}
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{R-Tree Integration}
+    \begin{block}{Segment Indexing}
+    \begin{lstlisting}[basicstyle=\scriptsize]
+// Initialize R-Tree
+const tree = new RBush();
+
+// Insert segment with bounding box
+function insertSegment(segment) {
+    const bbox = {
+        minX: Math.min(segment.x1, segment.x2),
+        minY: Math.min(segment.y1, segment.y2),
+        maxX: Math.max(segment.x1, segment.x2),
+        maxY: Math.max(segment.y1, segment.y2),
+        segment: segment
+    };
+    tree.insert(bbox);
+}
+    \end{lstlisting}
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Segment Gluing Implementation}
+    \begin{block}{Finding Connected Segments}
+    \begin{lstlisting}[basicstyle=\scriptsize]
+function findMatchingSegments(point, epsilon) {
+    // Query R-Tree for nearby segments
+    const searchBox = {
+        minX: point.x - epsilon,
+        minY: point.y - epsilon,
+        maxX: point.x + epsilon,
+        maxY: point.y + epsilon
+    };
+    
+    const candidates = tree.search(searchBox);
+    
+    // Filter by actual distance
+    return candidates.filter(c => 
+        distance(point, c.segment.start) < epsilon ||
+        distance(point, c.segment.end) < epsilon
+    );
+}
+    \end{lstlisting}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Testing with ERA5 Data}
+    \begin{block}{Dataset Characteristics}
+    \begin{itemize}
+    \item Source: Copernicus Climate Data Store
+    \item Variable: Mean Sea Level Pressure (MSLP)
+    \item Resolution: 0.25° × 0.25° (approximately 30km)
+    \item Coverage: Global or regional subset
+    \item Format: NetCDF or GRIB2
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Isoline Levels}
+    Typical pressure levels (hPa):
+    \begin{itemize}
+    \item 980, 985, 990, 995, 1000, 1005, 1010, 1015, 1020, 1025, 1030
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{ERA5 mean sea level visualization using Panoply (2023-01-15T12:00:00Z)}
+\centering
+\includegraphics[width=0.8\textwidth, height=4.5cm]{images/era5_msl_panoply.png}
+\label{fig:era5_msl}
+\end{frame}
+
+\begin{frame}{Performance Considerations}
+    \begin{block}{Computational Complexity}
+    For grid of size $m \times n$ with $k$ isoline levels:
+    \begin{itemize}
+    \item CONREC: $O(k \cdot m \cdot n)$
+    \item R-Tree construction: $O(s \log s)$ where $s$ is number of segments
+    \item Gluing: $O(s \log s)$ with R-Tree queries
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Expected Performance}
+    \begin{itemize}
+    \item For $360 \times 181$ grid (global at 1°): ~65,000 cells
+    \item With 10 isoline levels: ~650,000 cell checks
+    \item Modern browsers can handle real-time processing
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Challenges and Solutions}
+    \begin{block}{Implementation Challenges}
+    \begin{enumerate}
+    \item \textbf{Numerical Precision}
+        \begin{itemize}
+        \item Solution: Use appropriate epsilon tolerance
+        \item Handle floating-point comparison carefully
+        \end{itemize}
+    
+    \item \textbf{Saddle Points}
+        \begin{itemize}
+        \item Ambiguous cases in marching squares
+        \item Solution: Use interpolation to resolve
+        \end{itemize}
+    
+    \item \textbf{Memory Management}
+        \begin{itemize}
+        \item Large grids generate many segments
+        \item Solution: Process in chunks if needed
+        \end{itemize}
+    
+    \item \textbf{Topology}
+        \begin{itemize}
+        \item Ensure no broken contours
+        \item Solution: Careful endpoint matching
+        \end{itemize}
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+% ==========================================
+% SECTION 4: CONTRIBUTION AND FUTURE WORK
+% ==========================================
+
+\begin{frame}{My Contribution}
+    \begin{block}{Research Seminar Scope}
+    \textbf{Implementation and Validation:}
+    \begin{itemize}
+    \item Complete JavaScript implementation of all three stages
+    \item Integration with web-based visualization
+    \item Testing with real ERA5 climate data
+    \item Performance benchmarking
+    \item Visualization of results
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Future Contributions}
+    \begin{block}{Beyond the Base Paper}
+    \begin{itemize}
+    \item Web-native implementation (not desktop)
+    \item Modern JavaScript (ES6+) with modular design
+    \item Interactive visualization capabilities
+    \item Benchmark against existing solutions
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Extension and future contribution}
+    \begin{block}{From Regular Grids to Tiled Data}
+    The implementation serves as foundation for:
+    \end{block}
+    
+    \begin{enumerate}
+    \item \textbf{Current (Seminar):}
+        \begin{itemize}
+        \item Regular latitude-longitude grids
+        \item Full grid in memory
+        \item Three-stage pipeline
+        \end{itemize}
+    
+    \item \textbf{Future contribution:}
+        \begin{itemize}
+        \item Tiled/chunked data structures
+        \item Out-of-core processing
+        \item Distributed computation
+        \item Integration with WebArrayDB concepts
+        \item Handling very large datasets (TB+)
+        \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+% ==========================================
+% SECTION 5: EXPECTED OUTCOMES
+% ==========================================
+
+\begin{frame}{Expected Outcomes}
+    \begin{block}{By End of Research Seminar}
+    \begin{enumerate}
+    \item \textbf{Working Implementation}
+        \begin{itemize}
+        \item All three stages functional
+        \item Tested with ERA5 MSLP data
+        \item Documented code
+        \end{itemize}
+    
+    \item \textbf{Validation}
+        \begin{itemize}
+        \item Correctness verification
+        \item Performance measurements
+        \item Comparison with reference implementations
+        \end{itemize}
+    
+    \item \textbf{Visualization}
+        \begin{itemize}
+        \item Web-based interactive display
+        \item Multiple isoline levels
+        \item Zoom and pan capabilities
+        \end{itemize}
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Success Criteria}
+    \begin{block}{Deliverables}
+    \begin{itemize}
+    \item[$\checkmark$] JavaScript library with all three stages
+    \item[$\checkmark$] Test suite with ERA5 data
+    \item[$\checkmark$] Performance benchmarks
+    \item[$\checkmark$] Web/browser demo application
+    \item[$\checkmark$] Technical documentation
+    \item[$\checkmark$] Final presentation showing results
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Success Criteria}
+    \begin{block}{Metrics for Success}
+    \begin{itemize}
+    \item Correctness: Isolines match expected topology
+    \item Performance: Process 360×181 grid in $<$ 1 second
+    \item Quality: Smooth, continuous contours
+    \item Usability: Clean API for integration
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+% ==========================================
+% CONCLUSION
+% ==========================================
+
+% \begin{frame}{Timeline}
+%     \begin{block}{Research Seminar Schedule}
+%     \begin{itemize}
+%     \item \textbf{Weeks 1-2:} Literature review and design
+%     \item \textbf{Weeks 3-4:} CONREC algorithm implementation
+%     \item \textbf{Weeks 5-6:} R-Tree integration
+%     \item \textbf{Weeks 7-8:} Segment gluing implementation
+%     \item \textbf{Weeks 9-10:} Testing with ERA5 data
+%     \item \textbf{Weeks 11-12:} Optimization and documentation
+%     \item \textbf{Week 13:} Final presentation
+%     \end{itemize}
+%     \end{block}
+% \end{frame}
+
+\begin{frame}{Conclusions}
+    \begin{block}{Summary}
+    \begin{itemize}
+    \item Implementing proven three-stage method from Rodriges et al.
+    \item JavaScript/web-based approach for accessibility
+    \item Testing with real-world climate data (ERA5)
+    \item Foundation for Master's thesis on tiled data
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Research Impact}
+    \begin{itemize}
+    \item Open-source web tool for geospatial visualization
+    \item Enables in-browser climate data analysis
+    \item Bridge to advanced tiled data algorithms
+    \item Contributes to democratization of geospatial tools
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+    \Huge \textcolor{navyblue}{Thank You!}
+    
+    \vspace{0.5cm}
+    
+    % \large \textcolor{navyblue}{Questions?}
+    
+    \vspace{1cm}
+    
+    \normalsize
+    \textbf{References:}\\
+    \vspace{0.2cm}
+    \small
+    Rodriges et al. ``Efficient Isolines Construction Method''\\
+    \textit{EVA/2011 Conference Proceedings}
+    
+    \vspace{0.2cm}
+    Zalipynis et al. ``WebArrayDB''\\
+    \textit{VLDB 2022, Vol. 15, pp. 3622-3634}
+    
+    \end{center}
+\end{frame}
+    
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Solid navy blue background
+        \fill[navyblue] (current page.north west) rectangle (current page.south east);
+        
+        % Centered logo
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[height=4cm]{logo2.png}
+        };
+    \end{tikzpicture}
+\end{frame}
+
+\end{document}
