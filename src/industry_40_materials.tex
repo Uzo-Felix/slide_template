@@ -1,0 +1,1122 @@
+\documentclass[aspectratio=169]{beamer}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{textgreek}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{hyperref}
+
+% Define colors
+\definecolor{navyblue}{RGB}{0, 42, 92}
+\definecolor{lightblue}{RGB}{70, 130, 180}
+\definecolor{darkgreen}{RGB}{34, 139, 34}
+\definecolor{codegreen}{RGB}{0,128,0}
+\definecolor{codegray}{RGB}{128,128,128}
+\definecolor{codepurple}{RGB}{128,0,128}
+
+% Set theme options
+\usetheme{default}
+\usecolortheme{default}
+\useinnertheme{default}
+\useoutertheme{default}
+
+% Code listing style
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    showstringspaces=false
+}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Title page design
+\setbeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture,overlay]
+        % Full background image
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[width=\paperwidth,height=\paperheight]{background.png}
+        };
+        
+        % White content area - large for title page
+        \fill[white] ([xshift=0.8cm, yshift=-0.8cm]current page.north west) rectangle 
+                      ([xshift=-0.8cm, yshift=0.8cm]current page.south east);
+        
+        \node[anchor=north west, xshift=1.2cm, yshift=-0.9cm] at (current page.north west) {
+            \includegraphics[height=1.1cm]{logo.png}
+        };
+        
+        % Faculty info
+        \node[anchor=north west, text=navyblue, font=\tiny, align=left, xshift=3cm, yshift=-1.1cm] at (current page.north west) {
+            Institute for Statistical Studies\\
+            and Economics of Knowledge
+        };
+
+        % Draw vertical line after faculty info
+        \draw[navyblue, line width=1pt] ([xshift=7cm, yshift=-1cm]current page.north west) -- ([xshift=7cm, yshift=-1.7cm]current page.north west);
+                    
+        % middle header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=8cm, yshift=-1.2cm] at (current page.north west) {
+            Industry 4.0
+        };
+
+        \draw[navyblue, line width=1pt] ([xshift=10cm, yshift=-1cm]current page.north west) -- ([xshift=10cm, yshift=-1.7cm]current page.north west);
+        
+        % left header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=12cm, yshift=-1.2cm] at (current page.north west) {
+            Smart Manufacturing
+        };
+        
+        % Title
+        \node[text=navyblue, font=\bfseries\Large, align=left, anchor=north west, xshift=1.5cm, yshift=-3.5cm] at (current page.north west) {
+            Industry 4.0 in Materials Engineering\\
+            Smart Manufacturing for\\
+            High-Performance Materials
+        };
+        
+        % Authors
+        \node[text=black, font=\tiny, align=left, anchor=north west, xshift=1.5cm, yshift=-6.5cm] at (current page.north west) {
+            \textbf{Presented by:} Onyekwelu Uzochukwu Felix
+        };
+        % Date
+        \node[text=black, font=\tiny, align=center, anchor=north west, xshift=5cm, yshift=-7.5cm] at (current page.north west) {
+            \textbf{\today}
+        };
+    \end{tikzpicture}
+}
+
+% Regular slide background with headers
+\setbeamertemplate{background}{
+    \ifnum\thepage=1
+    \else
+    \begin{tikzpicture}[remember picture,overlay]
+        % Background image
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[width=\paperwidth,height=\paperheight]{background.png}
+        };
+        
+        % White content area
+        \fill[white] ([xshift=0.2cm, yshift=-0.2cm]current page.north west) rectangle 
+                      ([xshift=-0.2cm, yshift=0.2cm]current page.south east);
+        
+        % Logo
+        \node[anchor=north west, xshift=0.4cm, yshift=-0.4cm] at (current page.north west) {
+            \includegraphics[height=0.6cm]{logo.png}
+        };
+        
+        % Faculty info
+        \node[anchor=north west, text=navyblue, font=\tiny, align=left, xshift=1.4cm, yshift=-0.4cm] at (current page.north west) {
+            Materials Engineering\\
+            Industry 4.0
+        };
+        
+        % Draw vertical line after faculty info
+        \draw[navyblue, line width=1pt] ([xshift=5cm, yshift=-0.3cm]current page.north west) -- ([xshift=5cm, yshift=-1.1cm]current page.north west);
+        
+        % Left header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=7cm, yshift=-0.4cm] at (current page.north west) {
+            Smart Manufacturing
+        };
+
+        % Draw vertical line between headers
+        % \draw[navyblue, line width=1pt] ([xshift=12cm, yshift=-0.3cm]current page.north west) -- ([xshift=12cm, yshift=-1.1cm]current page.north west);
+
+        % Right header
+        % \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=16cm, yshift=-0.5cm] at (current page.north west) {
+        %     Digital Transformation
+        % };
+
+        % Draw vertical line before page number
+        \draw[navyblue, line width=1pt] ([xshift=-1.7cm, yshift=-0.3cm]current page.north east) -- ([xshift=-1.7cm, yshift=-1.1cm]current page.north east);
+
+        % Page number in header
+        \node[text=navyblue, font=\small, align=center, anchor=north east, xshift=-0.4cm, yshift=-0.5cm] at (current page.north east) {
+            \insertframenumber / \inserttotalframenumber
+        };
+    \end{tikzpicture}
+    \fi
+}
+
+% Frame title styling
+\setbeamertemplate{frametitle}{
+    \vspace*{1.4cm}
+    \begin{beamercolorbox}[wd=\textwidth, leftskip=0.5cm, rightskip=0.5cm]{frametitle}
+        \usebeamercolor[fg]{frametitle}
+        \textcolor{navyblue}{\bfseries\Large\insertframetitle}
+    \end{beamercolorbox}
+    \vspace*{0.2cm}
+}
+
+% Text styling
+\setbeamercolor{normal text}{fg=navyblue}
+\setbeamercolor{frametitle}{fg=navyblue}
+\setbeamercolor{itemize item}{fg=navyblue}
+
+\begin{document}
+
+\frame{\titlepage}
+
+% ===========================================
+\begin{frame}{Outline}
+    \begin{itemize}
+        \item \textbf{Introduction to Industry 4.0}
+        \item \textbf{Digital Technologies in Manufacturing}
+        \item \textbf{Smart Manufacturing vs. Conventional}
+        \item \textbf{High-Performance Materials}
+        \item \textbf{Case Studies and Applications}
+        \item \textbf{Challenges and Future Directions}
+    \end{itemize}
+\end{frame}
+
+% ===========================================
+\begin{frame}{What is Industry 4.0?}
+    \begin{block}{The Fourth Industrial Revolution}
+        Industry 4.0 represents the integration of:
+        \begin{itemize}
+            \item \textbf{CPS} - Connected devices
+            \item \textbf{IoT} - Data collection
+            \item \textbf{Cloud} - Processing
+            \item \textbf{AI} - Smart decisions
+            \item \textbf{Big Data} - Optimization
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{What is Industry 4.0?}
+  \begin{block}{Key Components}
+        \begin{itemize}
+            \item Real-time data collection from sensors and devices
+            \item Integration across the entire manufacturing ecosystem
+            \item Autonomous decision-making and optimization
+        \end{itemize}
+    \end{block}
+\end{frame}
+% ===========================================
+\begin{frame}{The Evolution of Manufacturing}
+    \begin{center}
+        \begin{tabular}{|c|c|c|c|c|}
+            \hline
+            \textbf{Era} & \textbf{Period} & \textbf{Technology} & \textbf{Characteristics} \\
+            \hline
+            1.0 & 1760s & Mechanization & Water/steam power \\
+            \hline
+            2.0 & 1870s & Mass Production & Assembly lines \\
+            \hline
+            3.0 & 1970s & Automation & Computers, CNC machines \\
+            \hline
+            4.0 & 2010s+ & Smart Integration & IoT, AI, Cloud, Data \\
+            \hline
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Article Overview: Key Topics}
+    \begin{center}
+        \begin{figure}
+            \includegraphics[width=0.6\textwidth]{images/fig1_article_flowchart.png}
+            \caption{\textbf{1:} Flowchart showing the key contents of the article. }
+            \label{fig:article_overview}
+        \end{figure}
+    \end{center}
+    
+    \vspace{0.2cm}
+    
+    \begin{block}{Presentation Structure}
+        This flowchart summarizes all major topics: technologies, applications, challenges, and future directions in smart manufacturing
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Technology Integration in Industry 4.0}
+    \begin{center}
+        \begin{figure}
+            \includegraphics[width=0.85\textwidth]{images/fig2_iot_6g_smart_factory.png}
+            \caption{\textbf{ 2:} IoT in a 6G-enabled smart factory within the Industry 4.0 framework. }
+            \label{fig:iot_smart_factory}
+        \end{figure}
+    \end{center}
+    
+    % \begin{block}{Integrated Ecosystem}
+    %     All technologies work together seamlessly for optimal manufacturing efficiency
+    % \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Core Technologies in Industry 4.0}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{block}{IoT \& Sensors}
+            \begin{itemize}
+                \item Real-time data
+                \item Equipment monitoring
+                \item Predictive maintenance
+            \end{itemize}
+        \end{block}
+        
+        \begin{block}{Digital Twins}
+            \begin{itemize}
+                \item Virtual replicas
+                \item Simulation
+                \item Optimization
+            \end{itemize}
+        \end{block}
+        
+        \column{0.5\textwidth}
+        \begin{block}{AI \& ML}
+            \begin{itemize}
+                \item Predictive analytics
+                \item Autonomous systems
+                \item Quality control
+            \end{itemize}
+        \end{block}
+        
+        \begin{block}{Cloud Computing}
+            \begin{itemize}
+                \item Data centralization
+                \item Remote monitoring
+                \item Scalable resources
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Digital Twin Technology}
+    \begin{block}{Concept}
+        A digital twin is a virtual representation of a physical object or process that mirrors real-time data and behavior.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Digital Twin Technology}
+    \begin{block}{Applications in Materials Manufacturing}
+        \begin{itemize}
+            \item \textbf{Additive Manufacturing (AM)} - Real-time thermal stress simulations for Ti-6Al-4V aerospace components
+            \item \textbf{CNC Machining} - Predicting tool wear and optimizing cutting parameters for high-strength alloys
+            \item \textbf{Quality Control} - Detecting defects before they affect production
+            \item \textbf{Process Optimization} - Reducing material waste and energy consumption
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.3cm}
+    
+    \begin{block}{Benefits}
+        \textcolor{darkgreen}{Enhanced dimensional control}, \textcolor{darkgreen}{reduced defects}, \textcolor{darkgreen}{faster innovation}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Smart vs. Conventional Manufacturing - Comparison}
+    \begin{center}
+        \begin{figure}
+            \includegraphics[width=0.6\textwidth]{images/fig5_standard_manufacturing_flowchart.png}
+            \caption{\textbf{3:} Example flowchart of a standard material manufacturing process. }
+            \label{fig:standard_manufacturing}
+        \end{figure}
+    \end{center}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Manufacturing Comparison - Detailed View}
+    \begin{center}
+        \begin{figure}
+            \includegraphics[width=0.9\textwidth]{images/fig6_streamlined_manufacturing_localized.png}
+            \caption{\textbf{4:} Example flowchart of a streamlined material manufacturing process utilizing localization of various steps. }
+            \label{fig:streamlined_manufacturing}
+        \end{figure}
+    \end{center}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Key Differences Summary}
+    \begin{center}
+        \begin{tabular}{|p{3cm}|p{3.5cm}|p{3.5cm}|}
+            \hline
+            \textbf{Feature} & \textbf{Smart Manufacturing} & \textbf{Conventional} \\
+            \hline
+            Automation & High (CNC, AI) & Low (manual) \\
+            \hline
+            Precision & High, consistent & Moderate, variable \\
+            \hline
+            Labor & Low & High \\
+            \hline
+            Material Waste & Minimal & More waste \\
+            \hline
+            Initial Cost & High & Low-moderate \\
+            \hline
+            Flexibility & High customization & Limited \\
+            \hline
+            Maintenance & Technical, software & Mechanical \\
+            \hline
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Advanced Manufacturing Techniques}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{block}{Additive Manufacturing (AM)}
+            \begin{itemize}
+                \item Complex geometries, minimal waste
+                \item Cost-effective production
+                \item Metals: Ti, Al, Mg alloys
+                \item Laser-based precision systems
+                \item Used for specialized components
+            \end{itemize}
+        \end{block}
+        
+        \column{0.5\textwidth}
+        \begin{block}{Subtractive Manufacturing (CNC)}
+            \begin{itemize}
+                \item Precision machining
+                \item High reliability
+                \item Greater repeatability
+                \item Ideal for high-volume production
+                \item Optimized with Industry 4.0 tools
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Smart Factory Architecture}
+    \begin{block}{Digital Twin Concept in Manufacturing}
+        A digital twin is a virtual representation of a physical manufacturing system that:
+        \begin{itemize}
+            \item Mirrors real-time operational data
+            \item Simulates processes before execution
+            \item Optimizes parameters for better outcomes
+            \item Enables predictive maintenance
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.2cm}
+    
+    \begin{block}{Integrated Systems}
+        IoT sensors → Cloud computing → AI analysis → Automated decisions → Real-time optimization
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Industrial Process Scale-Up for Bioreactor}
+    \begin{center}
+        \begin{figure}
+            \includegraphics[width=0.7\textwidth]{images/fig4_bioreactor_scaleup.png}
+            \caption{\textbf{ 5:} Example flowchart of industrial process scale-up for a Bioreactor. }
+            \label{fig:bioreactor_scaleup}
+        \end{figure}
+    \end{center}
+    
+    \vspace{0.1cm}
+    
+    % \begin{block}{Scale-Up Process}
+    %     Demonstrates the progression from process design through lab development, pilot testing, and full-scale industrial production, with iterative improvement and scale-down for problem-solving
+    % \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{High-Performance Materials}
+    \begin{block}{Key Materials for Industry 4.0}
+        \begin{itemize}
+            \item \textbf{Titanium Alloys (Ti-6Al-4V)} - Aerospace, medical implants, energy systems
+                \begin{itemize}
+                    \item Tensile Strength: 900-1000 MPa
+                    \item Young's Modulus: 110-120 GPa
+                    \item Melting Point: 1668-1700°C
+                \end{itemize}
+            
+            \item \textbf{Aluminum Alloys (AlSi10Mg)} - Lightweight aerospace structures
+                \begin{itemize}
+                    \item Tensile Strength: 310-380 MPa
+                    \item Young's Modulus: 220-240 GPa
+                    \item Cost-effective alternative to titanium
+                \end{itemize}
+            
+            \item \textbf{Advanced Polymers \& Composites} - Lighter weight, cost-effective
+            
+            \item \textbf{Nanocomposites} - Enhanced mechanical properties
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Materials Science in Industry 4.0}
+    \begin{block}{Material Solutions Enabled by Industry 4.0}
+        \begin{itemize}
+            \item Smart material selection and optimization
+            \item Real-time quality monitoring and control
+            \item Predictive maintenance of production equipment
+            \item Automated defect detection and correction
+            \item Improved material traceability and supply chain
+            \item Sustainable material utilization and recycling
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.3cm}
+    
+    \begin{block}{Key Benefits}
+        \textcolor{darkgreen}{Reduced waste}, \textcolor{darkgreen}{improved quality}, \textcolor{darkgreen}{faster innovation}, \textcolor{darkgreen}{cost reduction}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Case Study: High-Speed Continuous Casting with AI Control}
+        \begin{center}
+        \begin{figure}
+            \includegraphics[width=0.7\textwidth]{images/high_speed_continuous_casting.png}
+            \caption{flowchart of High-speed continuous casting. }
+        \end{figure}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Case Study: High-Speed Continuous Casting with AI Control}
+    \begin{block}{The Challenge: Steel Leakage and Cracks}
+        \begin{itemize}
+            \item High-speed casting at 2.4+ m/min is essential for efficient production
+            \item Steel leakage and cracks are the primary obstacles to high-speed casting
+            \item Solidified shell must grow uniformly despite extreme pulling forces
+            \item Traditional reactive control systems respond too slowly
+            \item Requires uniform shell growth control as core solution
+        \end{itemize}
+    \end{block}
+\end{frame}
+    
+\begin{frame}{Case Study: High-Speed Continuous Casting with AI Control}
+    \begin{block}{Why This Matters}
+        Direct rolling and casting rolling depend entirely on achieving consistent, defect-free high-speed continuous casting
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Continuous Casting: Traditional vs. Smart Manufacturing}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \textbf{\textcolor{darkgreen}{Traditional Control}}
+        \vspace{0.2cm}
+        \begin{itemize}
+            \item Monitors liquid level continuously
+            \item Reacts to deviations after they occur
+            \item Fixed PID control parameters
+            \item Relies heavily on operator experience
+            \item High defect rate (5-8\%) at high speeds
+            \item Speed limited to 1.5 m/min
+        \end{itemize}
+        
+        \column{0.5\textwidth}
+        \textbf{\textcolor{darkgreen}{Industry 4.0 Smart Control}}
+        \vspace{0.2cm}
+        \begin{itemize}
+            \item AI predicts liquid level changes
+            \item Prevents deviations before they occur
+            \item Adaptive parameters based on big data
+            \item Fully autonomous decision-making
+            \item Ultra-low defect rate (<1\%)
+            \item Achieves 2.4+ m/min safely
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Key Technologies: Crystallizer Design}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{block}{Crystallizer Structure}
+            \begin{itemize}
+                \item Curved mold cavity (vs. traditional flat)
+                \item Uniform inner cavity shape optimization
+                \item Enhanced cooling structure:
+                    \begin{itemize}
+                        \item Traditional: 3.5°C/s
+                        \item Curved: 10+°C/s
+                    \end{itemize}
+                \item Air gap elimination in corners
+                \item Protective slag film optimization
+            \end{itemize}
+        \end{block}
+        
+        \column{0.5\textwidth}
+        \begin{block}{Protective Slag System}
+            \begin{itemize}
+                \item Critical for lubrication and heat transfer
+                \item Viscosity control: too high or too low causes defects
+                \item Slag composition optimization (Li2O containing or Li2O-free)
+                \item Slag consumption management based on:
+                    \begin{itemize}
+                        \item Casting speed
+                        \item Superheat level
+                        \item Vibration patterns
+                    \end{itemize}
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Mold Flow Control: From Single to Double-Circulation}
+    \begin{block}{The Problem at High Speed}
+        \begin{itemize}
+            \item Submerged nozzle discharge impacts narrow surface at high speed
+            \item Causes solidified billet shell to remelt and thin dangerously
+            \item Upward reverse flow intensifies molten steel level fluctuation
+            \item Downward flow brings inclusions and bubbles into deep liquid
+            \item Single-circulation flow pattern leads to many product defects
+        \end{itemize}
+    \end{block}
+\end{frame}
+    
+\begin{frame}{Mold Flow Control: From Single to Double-Circulation}
+    \begin{block}{The Solution: Balanced Double-Circulation Flow}
+        \begin{itemize}
+            \item Nippon Steel research: double-circulation flow is key to quality
+            \item Uses CFD (Computational Fluid Dynamics) + Electromagnetic theory
+            \item Real-time adjustment based on: billet size, pulling speed, nozzle parameters, argon gas volume
+            \item Transforms unstable single-circulation → stable optimized double-circulation
+            \item Ensures free liquid surface stability and prevents slag rolls
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Intelligent Liquid Level Control - The Core}
+    \begin{block}{Multi-Method Real-Time Monitoring}
+        The crystallizer liquid level is controlled using multiple detection methods:
+        \begin{itemize}
+            \item \textbf{Isotope method}: Radioactive source detection (highest accuracy)
+            \item \textbf{Thermocouple method}: Temperature-based detection
+            \item \textbf{Eddy current method}: Non-contact electromagnetic sensing
+            \item \textbf{Electromagnetic method}: Advanced dynamic sensing
+            \item \textbf{Light wave/Industrial TV}: Visual confirmation
+        \end{itemize}
+    \end{block}
+\end{frame}
+    
+\begin{frame}{Intelligent Liquid Level Control - The Core}
+    \begin{block}{Why Liquid Level is Critical}
+        Controls: slag mixing, lubrication behavior, heat transfer effectiveness, shell growth uniformity, production smoothness
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{AI Intelligent Prediction: Achieving Foreknowledge Control}
+    \begin{block}{From Reactive to Predictive (Industry 4.0 Transformation)}
+        \textcolor{darkgreen}{\textbf{Traditional:}} Detect problem → React → Correct (too late, defects occur)
+        
+        \vspace{0.2cm}
+        
+        \textcolor{darkgreen}{\textbf{Industry 4.0:}} Predict problem → Prevent → Optimize (zero defects)
+    \end{block}
+\end{frame}
+    
+\begin{frame}{AI Intelligent Prediction: Achieving Foreknowledge Control}
+    \begin{block}{Integration of Knowledge + Big Data + AI}
+        \begin{itemize}
+            \item \textbf{Metallurgical Knowledge DB}: Billet bulging, crystallizer flow field, peritectic phase transformation
+            \item \textbf{Industrial Big Data}: Steel composition, drawing speed, stopper opening, roll gap
+            \item \textbf{AI Intelligent Analysis}: Real-time processing and pattern recognition
+            \item \textbf{Advance Compensation}: Predict stopper rod adjustments before deviations occur
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Advanced Control Techniques}
+    \begin{block}{High-Frequency Jitter Compensation}
+        \begin{itemize}
+            \item Introduces controlled jitter into control signal
+            \item Overcomes nonlinear dead zones in hydraulic actuators (stopper rod, sliding nozzle)
+            \item Amplitude and period automatically adjusted
+            \item Eliminates friction-caused non-steady changes
+            \item Keeps liquid level deviation within minimum range
+        \end{itemize}
+    \end{block}
+\end{frame}
+    
+\begin{frame}{Advanced Control Techniques}
+    \begin{block}{Torque-Level Coupling Analysis (Recent Breakthrough)}
+        \begin{itemize}
+            \item Liquid level fluctuation coupled with driving roller torque
+            \item Analyze straightening roller torque curve + current spectrum
+            \item Determine phase deviation characteristics
+            \item Make advance stopper compensation before periodic fluctuations occur
+            \item Reduces cycle-to-cycle variations dramatically
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Secondary Cooling \& Crack Prevention: Grain Control}
+    \begin{block}{Ultra-Fine Grain Structure for Micro-Alloy Steel}
+        Example: Titanium micro-alloy continuous casting
+        \begin{itemize}
+            \item Ultra-strong corner cooling: >15°C/s cooling rate (vs. standard 3.5°C/s)
+            \item \textbf{Cyclic Phase Transformation}: γ→α→γ in high-temperature zone
+            \item Creates ultra-fine grain structure
+            \item Significantly enhances plasticity and crack resistance
+        \end{itemize}
+    \end{block}
+\end{frame}
+\begin{frame}{Secondary Cooling \& Crack Prevention: Grain Control}
+    
+    \begin{block}{Equipment Innovation}
+        \begin{itemize}
+            \item Advanced machine foot roller design
+            \item Secondary cooling strong spray structure in vertical zone
+            \item Prevents transverse cracks in corner regions
+            \item Enables stable production of high-strength micro-alloy materials
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Industry 4.0 Impact: Material Properties Comparison}
+    \begin{center}
+        \begin{tabular}{|p{3.5cm}|p{2.8cm}|p{3.2cm}|}
+            \hline
+            \textbf{Performance Metric} & \textbf{Traditional} & \textbf{Industry 4.0} \\
+            \hline
+            Defect Rate (high speed) & 5-8\% & <1\% \\
+            \hline
+            Shell Growth Uniformity & Moderate & Highly uniform ±5\% \\
+            \hline
+            Crack Susceptibility & High (corners) & Very low \\
+            \hline
+            Grain Size Control & Manual & AI-optimized ultra-fine \\
+            \hline
+            Max Casting Speed & 1.5 m/min & 2.4+ m/min \\
+            \hline
+            Energy Consumption & Baseline & -18 to -22\% \\
+            \hline
+            Material Waste & 8-12\% scrap & 2-3\% scrap \\
+            \hline
+            Material Traceability & Limited & Complete data record \\
+            \hline
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Digital Transformation in Manufacturing}
+        \begin{center}
+        \begin{figure}
+            \includegraphics[width=0.7\textwidth]{images/high_speed_continuous_casting.png}
+            \caption{\textbf{ 6:} flowchart of High-speed continuous casting. }
+        \end{figure}
+    \end{center}
+\end{frame}
+\begin{frame}{Digital Transformation in Manufacturing}
+    \begin{block}{Process Optimization Through Smart Manufacturing}
+        Digital transformation achieves excellence through:
+        \begin{itemize}
+            \item Continuous real-time monitoring of all production stages
+            \item Data analytics for process improvement identification
+            \item Automated optimization based on performance metrics
+            \item Integration of distributed manufacturing nodes
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.2cm}
+    
+    \begin{block}{Key Insight}
+        By linking and localizing manufacturing steps (as shown in Figure 4), companies minimize waste, reduce transportation costs, and maintain quality control
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Aerospace and Space Applications}
+    \begin{block}{Industry Adoption}
+        \begin{itemize}
+            \item In 2019, approximately \textbf{18\% of global AM revenue} came from aerospace and space applications
+            \item This figure has likely grown with the industry's rapid expansion
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.3cm}
+    
+    \begin{block}{In-Space Manufacturing}
+        \begin{itemize}
+            \item \textbf{AMF (Additive Manufacturing Facility)} launched in 2016 on ISS (International Space Station)
+            \item \textbf{NOM4D Program} (2021) - Developing large-scale in-space manufacturing capabilities
+            \item Challenges: Temperature fluctuations, intense radiation, microgravity effects
+            \item Benefits: Reduced transportation costs, on-demand component production
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Case Study: Titanium Alloys in Aerospace}
+    \begin{block}{Ti-6Al-4V (Ti64) - The Industry Standard}
+        \begin{itemize}
+            \item Comprises \textbf{50\% of global titanium supply}
+            \item Low density, superior mechanical properties
+            \item Widely adopted in aerospace applications
+            \item Example: Juno spacecraft (launched 2011) to orbit Jupiter
+                \begin{itemize}
+                    \item Ti64 brackets successfully endured rigorous vibration and thermal cycling tests
+                    \item Demonstrated reliability in deep-space environments
+                \end{itemize}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Case Study: Titanium Alloys in Aerospace}
+\begin{block}{Smart Manufacturing Integration}
+        \begin{itemize}
+            \item Real-time data analytics ensure consistent fatigue and corrosion resistance
+            \item Predictive process control adapts to material behavior variations
+            \item Digital twins simulate extreme conditions before actual manufacturing
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Automotive and Energy Sector Applications}
+    \begin{block}{Automotive Manufacturing}
+        \begin{itemize}
+            \item Polymers and composites for lightweight vehicles
+            \item Improved fuel efficiency and reduced emissions
+            \item CNC machining with AI-based optimization
+            \item Real-time quality control systems
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Automotive and Energy Sector Applications}
+    
+    \begin{block}{Energy Sector}
+        \begin{itemize}
+            \item Titanium alloys in wind turbines and high-performance engines
+            \item Real-time data analytics for fatigue and corrosion monitoring
+            \item Harsh operating conditions require advanced manufacturing
+            \item Sustainability through optimized material usage
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Satellite Communications Revolution}
+    \begin{block}{Global Satellite Network}
+        \begin{itemize}
+            \item SpaceX (Starlink) and OneWeb have collectively launched \textbf{over 4600 satellites}
+            \item Supporting global Internet services
+            \item Growing demand for high-performance satellite communications
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Satellite Communications Revolution}
+\begin{block}{Advanced Manufacturing Solutions}
+        \begin{itemize}
+            \item RF (Radio Frequency) components require enhanced precision
+            \item Polymer-based additive manufacturing for antenna arrays
+            \item Hot lithography - high-precision AM technique for intricate RF patterns
+            \item Smart manufacturing enables optimal RF performance
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Biomedical Applications}
+    \begin{block}{Customized Titanium Implants}
+        \begin{itemize}
+            \item Laser additive manufacturing enables production of customized body implants
+            \item Example: Titanium hip implants that mimic bone microstructure
+            \item Researchers at National Cheng Kung University demonstrated success
+            \item Significantly enhanced corrosion resistance and wear properties
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Biomedical Applications}
+\begin{block}{Benefits of Smart Manufacturing in Biomedical}
+        \begin{itemize}
+            \item \textcolor{darkgreen}{Extended implant longevity}
+            \item \textcolor{darkgreen}{Reduced likelihood of revision surgeries}
+            \item \textcolor{darkgreen}{Personalized implants for individual patients}
+            \item \textcolor{darkgreen}{Improved biocompatibility}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Economic Considerations}
+    \begin{block}{Cost and Efficiency in Industry 4.0}
+        \begin{itemize}
+            \item Material and production costs are critical determinants of profitability
+            \item Strategic decisions in material selection significantly impact financial sustainability
+            \item Alternative materials and manufacturing methods can reduce expenses
+            \item Workflow optimization minimizes waste and enhances energy efficiency
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Economic Considerations}
+\begin{block}{Long-Term Savings}
+        \begin{itemize}
+            \item Minimizing material waste
+            \item Improving production efficiency
+            \item Implementing innovative manufacturing techniques
+            \item Higher production efficiency $\Rightarrow$ lower material costs
+            \item Improved sustainability $\Rightarrow$ transition to commercial-scale production
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Quality and Consistency in Manufacturing}
+    \begin{block}{Critical Requirements}
+        \begin{itemize}
+            \item Maintaining quality and consistency is essential for efficiency and cost-effectiveness
+            \item Industry compliance is mandatory (aviation, automotive)
+            \item Variability in material output can lead to waste and rework
+            \item Strict safety and performance standards must be met
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Quality and Consistency in Manufacturing}
+    \begin{block}{Critical Requirements}
+        \begin{itemize}
+            \item Maintaining quality and consistency is essential for efficiency and cost-effectiveness
+            \item Industry compliance is mandatory (aviation, automotive)
+            \item Variability in material output can lead to waste and rework
+            \item Strict safety and performance standards must be met
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Scale-Up: From Laboratory to Industrial Production}
+    \begin{block}{Challenges in Scale-Up}
+        \begin{itemize}
+            \item Multidisciplinary approach: engineering, materials analysis, market considerations
+            \item Reproducibility issues
+            \item Commercial viability concerns
+            \item Integration of IoT-driven monitoring and AI-based predictive controls
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Scale-Up: From Laboratory to Industrial Production}
+    \begin{block}{Well-Structured Scale-Up Approach}
+        \begin{itemize}
+            \item Improves reproducibility
+            \item Accelerates industrial adoption
+            \item Integrates IoT and AI for consistent production quality
+            \item Ensures sustainable development goals are met
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Key Technological Drivers}
+    \begin{block}{Core Technologies}
+        \begin{itemize}
+            \item \textbf{Artificial Intelligence} - Autonomous decision-making and optimization
+            \item \textbf{Machine Learning} - Pattern recognition and predictive models
+            \item \textbf{Industrial Internet of Things (IIoT)} - Interconnected sensors and devices
+            \item \textbf{Cloud Computing} - Scalable data storage and processing
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Key Technological Drivers}
+    \begin{block}{Core Technologies}
+        \begin{itemize}
+            \item \textbf{Robotics} - Precision and consistency in manufacturing
+            \item \textbf{Additive Manufacturing} - Flexibility and waste reduction
+            \item \textbf{Big Data Analytics} - Insights from operational data
+            \item \textbf{Cyber-Physical Systems} - Integration of physical and digital worlds
+        \end{itemize}
+    \end{block}
+\end{frame}
+% ===========================================
+\begin{frame}{Barriers and Challenges}
+    \begin{block}{Technical Challenges}
+        \begin{itemize}
+            \item Integration of legacy systems with modern technologies
+            \item Data security and privacy concerns
+            \item Standardization and interoperability issues
+            \item High initial investment costs
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Barriers and Challenges}
+    
+    \begin{block}{Organizational Challenges}
+        \begin{itemize}
+            \item Workforce training and skill development
+            \item Change management and cultural resistance
+            \item Lack of clear governance and standards
+            \item Need for interdisciplinary collaboration
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Sustainability and Environmental Impact}
+    \begin{block}{Sustainable Manufacturing Practices}
+        \begin{itemize}
+            \item Minimizing material waste through optimized processes
+            \item Reducing energy consumption via smart monitoring
+            \item Circular economy: recycling and material recovery
+            \item Sustainable sourcing of raw materials
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Sustainability and Environmental Impact}
+    \begin{block}{Industry 4.0 as an Enabler}
+        \begin{itemize}
+            \item Real-time monitoring of environmental metrics
+            \item AI-optimized processes reduce resource consumption
+            \item Digital twins enable virtual testing before production
+            \item Predictive maintenance reduces unplanned downtime and waste
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}{Future Directions: Industry 5.0}
+    \begin{block}{Evolution Beyond Industry 4.0}
+        \begin{itemize}
+            \item \textbf{Human-Centric Manufacturing} - Humans and machines collaborate
+            \item \textbf{Resilience} - Systems that recover quickly from disruptions
+            \item \textbf{Sustainability} - Environmental responsibility integrated at all levels
+            \item \textbf{Agility} - Rapid adaptation to market changes
+        \end{itemize}
+    \end{block}
+\end{frame}
+    
+\begin{frame}{Future Directions: Industry 5.0}
+    \begin{block}{Emerging Technologies}
+        \begin{itemize}
+            \item \textbf{Quantum Computing} - Solving complex optimization problems
+            \item \textbf{Extended Reality (AR/VR)} - Enhanced training and design visualization
+            \item \textbf{Blockchain} - Secure supply chain and product traceability
+            \item \textbf{Edge Computing} - Real-time processing at equipment level
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ===========================================
+
+\begin{frame}{Implementation Best Practices}
+    \begin{block}{Steps to Industry 4.0 Adoption}
+        \begin{enumerate}
+            \item \textbf{Assessment} - Evaluate current capabilities and identify gaps
+            \item \textbf{Strategy Development} - Define clear goals and KPIs
+            \item \textbf{Pilot Projects} - Start with small-scale implementations
+            \item \textbf{Technology Integration} - Gradually integrate new systems
+            \item \textbf{Workforce Development} - Train employees on new technologies
+            \item \textbf{Continuous Improvement} - Monitor, analyze, and optimize
+            \item \textbf{Scalability} - Expand successful implementations across the organization
+        \end{enumerate}
+    \end{block}
+\end{frame}
+% ===========================================
+\begin{frame}{Key Takeaways}
+    \begin{block}{Main Points}
+        \begin{itemize}
+            \item Industry 4.0 transforms manufacturing through integrated digital technologies
+            \item Smart manufacturing enables higher precision, lower waste, and better efficiency
+            \item High-performance materials are essential for aerospace, medical, and energy sectors
+            \item Digital twins and AI optimize processes and predict failures
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Key Takeaways}
+    \begin{block}{Main Points}
+        \begin{itemize}
+            \item Scale-up requires interdisciplinary approaches and IoT/AI integration
+            \item Sustainability is a core benefit of smart manufacturing
+            \item Human factors remain crucial even as automation increases
+        \end{itemize}
+    \end{block}
+\end{frame}
+% ===========================================
+\begin{frame}{Conclusions}
+    \begin{block}{The Fourth Industrial Revolution}
+        Industry 4.0 is fundamentally reshaping materials engineering and manufacturing. By integrating IoT, AI, digital twins, and advanced manufacturing techniques, organizations can achieve:
+        \begin{itemize}
+            \item \textcolor{darkgreen}{Superior product quality} through real-time monitoring
+            \item \textcolor{darkgreen}{Reduced material waste} and environmental impact
+            \item \textcolor{darkgreen}{Lower production costs} through process optimization
+            \item \textcolor{darkgreen}{Faster innovation cycles} via digital simulation
+            \item \textcolor{darkgreen}{Improved competitiveness} in global markets
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Conclusions} 
+    \begin{block}{Future Outlook}
+        The convergence of advanced materials and smart manufacturing will enable breakthrough innovations in aerospace, biomedical, energy, and other critical sectors.
+    \end{block}
+\end{frame}
+
+% ===========================================
+\begin{frame}
+    \begin{center}
+    \Huge \textcolor{navyblue}{Thank You!}
+    
+    \end{center}
+\end{frame}
+\begin{frame}
+    \begin{center}
+    % \Huge \textcolor{navyblue}{Thank You!}
+    
+    % \vspace{0.5cm}
+    
+    % \normalsize
+    % Industry 4.0: Transforming Materials Engineering\\
+    % for a Sustainable Future
+    
+    % \vspace{0.5cm}
+    
+    \small
+    \textbf{Primary Source:}\\
+    Materials 2025, 18(10), 2255\\
+    ``Industry 4.0 in Materials Engineering: Smart Manufacturing\\
+    for High-Performance Materials''
+    
+    \vspace{0.3cm}
+    
+    \textbf{Case Study Reference:}\\
+    LMM Group - Analysis on Transmission Behavior Characteristics\\
+    and Key Technologies in High-Speed Continuous Casting\\
+    \href{https://www.lmmgroupcn.com/analysis-on-transmission-behavior-characteristics-and-key-technologies-in-high-speed-continuous-casting-process/}{lmmgroupcn.com}
+    
+    \vspace{1cm}
+    
+    \end{center}
+\end{frame}
+
+% ===========================================
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Solid navy blue background
+        \fill[navyblue] (current page.north west) rectangle (current page.south east);
+        
+        % Centered logo
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[height=4cm]{logo2.png}
+        };
+    \end{tikzpicture}
+\end{frame}
+
+\end{document}
