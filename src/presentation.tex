@@ -1,0 +1,516 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{textgreek}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{mathtools}
+
+% Define colors
+\definecolor{navyblue}{RGB}{0, 42, 92}
+\definecolor{codegreen}{RGB}{0,128,0}
+\definecolor{codegray}{RGB}{128,128,128}
+\definecolor{codepurple}{RGB}{128,0,128}
+
+% Set theme options
+\usetheme{default}
+\usecolortheme{default}
+\useinnertheme{default}
+\useoutertheme{default}
+
+% Code listing style
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    showstringspaces=false
+}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Title page design
+\setbeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture,overlay]
+        % Full background image
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[width=\paperwidth,height=\paperheight]{background.png}
+        };
+        
+        % White content area - large for title page
+        \fill[white] ([xshift=0.8cm, yshift=-0.8cm]current page.north west) rectangle 
+                      ([xshift=-0.8cm, yshift=0.8cm]current page.south east);
+        
+        \node[anchor=north west, xshift=1.2cm, yshift=-0.9cm] at (current page.north west) {
+            \includegraphics[height=1.1cm]{logo.png}
+        };
+        
+        % Faculty info
+        \node[anchor=north west, text=navyblue, font=\tiny, align=left, xshift=3cm, yshift=-1.1cm] at (current page.north west) {
+            Faculty of Computer Science\\
+            Data Science Master Program
+        };
+
+        % Draw vertical line after faculty info
+        \draw[navyblue, line width=1pt] ([xshift=7cm, yshift=-1cm]current page.north west) -- ([xshift=7cm, yshift=-1.7cm]current page.north west);
+                    
+        % middle header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=9cm, yshift=-1.2cm] at (current page.north west) {
+            Optimization in Manufacturing
+        };
+
+        \draw[navyblue, line width=1pt] ([xshift=11cm, yshift=-1cm]current page.north west) -- ([xshift=11cm, yshift=-1.7cm]current page.north west);
+        
+        % right header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=13cm, yshift=-1.2cm] at (current page.north west) {
+            Polymer Nanocomposites
+        };
+
+        % Title
+        \node[text=navyblue, font=\bfseries\Large, align=left, anchor=north west, xshift=1.5cm, yshift=-3.5cm] at (current page.north west) {
+            TOPSIS-GOA Optimization for\\ 
+            Machining Polymer Nanocomposites
+        };
+        
+        % Authors
+        \node[text=black, font=\tiny, align=left, anchor=north west, xshift=1.5cm, yshift=-6.5cm] at (current page.north west) {
+            \textbf{Presented by:} Onyekwelu Uzochukwu Felix\\
+            \textbf{Based on work by:} Kuldeep Kumar, Rajesh Kumar Verma
+        };
+        % Date
+        \node[text=black, font=\tiny, align=center, anchor=north west, xshift=7cm, yshift=-7.5cm] at (current page.north west) {
+            \textbf{\today}
+        };
+    \end{tikzpicture}
+}
+
+% Regular slide background with headers
+\setbeamertemplate{background}{
+    \ifnum\thepage=1
+    \else
+    \begin{tikzpicture}[remember picture,overlay]
+        % Background image
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[width=\paperwidth,height=\paperheight]{background.png}
+        };
+        
+        % White content area
+        \fill[white] ([xshift=0.2cm, yshift=-0.2cm]current page.north west) rectangle 
+                      ([xshift=-0.2cm, yshift=0.2cm]current page.south east);
+        
+        % Logo
+        \node[anchor=north west, xshift=0.4cm, yshift=-0.4cm] at (current page.north west) {
+            \includegraphics[height=0.6cm]{logo.png}
+        };
+        
+        % Faculty info
+        \node[anchor=north west, text=navyblue, font=\tiny, align=left, xshift=1.4cm, yshift=-0.4cm] at (current page.north west) {
+            Faculty of Computer Science\\
+            Data Science Master Program
+        };
+        
+        % Draw vertical line after faculty info
+        \draw[navyblue, line width=1pt] ([xshift=6cm, yshift=-0.3cm]current page.north west) -- ([xshift=6cm, yshift=-1.1cm]current page.north west);
+        
+        % Left header
+        \node[text=navyblue, font=\tiny, align=center, anchor=north, xshift=8cm, yshift=-0.4cm] at (current page.north west) {
+            TOPSIS-GOA Implementation
+        };
+
+
+        % Draw vertical line before page number
+        \draw[navyblue, line width=1pt] ([xshift=-1.7cm, yshift=-0.3cm]current page.north east) -- ([xshift=-1.7cm, yshift=-1.1cm]current page.north east);
+
+        % Page number in header
+        \node[text=navyblue, font=\small, align=center, anchor=north east, xshift=-0.4cm, yshift=-0.5cm] at (current page.north east) {
+            \insertframenumber / \inserttotalframenumber
+        };
+    \end{tikzpicture}
+    \fi
+}
+
+% Frame title styling
+\setbeamertemplate{frametitle}{
+    \vspace*{1.4cm}
+    \begin{beamercolorbox}[wd=\textwidth, leftskip=0.5cm, rightskip=0.5cm]{frametitle}
+        \usebeamercolor[fg]{frametitle}
+        \textcolor{navyblue}{\bfseries\Large\insertframetitle}
+    \end{beamercolorbox}
+    \vspace*{0.2cm}
+}
+
+% Text styling
+\setbeamercolor{normal text}{fg=navyblue}
+\setbeamercolor{frametitle}{fg=navyblue}
+\setbeamercolor{itemize item}{fg=navyblue}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Research Overview}
+    \begin{columns}
+    \column{0.5\textwidth}
+    \includegraphics[width=\textwidth]{polymer_composite.png} % Polymer nanocomposite structure
+    \column{0.5\textwidth}
+    \begin{block}{Problem Statement}
+    \begin{itemize}
+    \item Machining polymer nanocomposites presents challenges
+    \item Need to optimize multiple conflicting objectives:
+    \begin{itemize}
+    \item Material Removal Rate (MRR)
+    \item Surface Roughness (Ra)
+    \item Cutting Force (Fc)
+    \end{itemize}
+    \item Traditional optimization methods have limitations
+    \end{itemize}
+    \end{block}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Research Overview}
+    \begin{block}{Proposed Solution}
+        \begin{itemize}
+        \item Hybrid TOPSIS-GOA approach
+        \item TOPSIS for multi-criteria decision making
+        \item Grasshopper Optimization Algorithm for global optimization
+        \end{itemize}
+        \end{block}
+\end{frame}
+
+\begin{frame}{Polymer Nanocomposites}
+    \begin{columns}
+    \column{0.5\textwidth}
+    \includegraphics[width=\textwidth]{milling_setup.png} % Milling setup diagram
+    \column{0.5\textwidth}
+    \begin{itemize}
+    \item Glass Fiber Reinforced Polymer (GFRP) with MWCNT
+    \item Exceptional physio-chemical properties
+    \item Lightweight alternative to metals
+    \item Applications in aerospace, biomedical, optical
+    \end{itemize}
+    \end{columns}
+\end{frame}
+\begin{frame}{Polymer Nanocomposites}
+    \begin{block}{Machining Challenges}
+        \begin{itemize}
+        \item Delamination
+        \item Fiber pullout
+        \item Surface roughness
+        \item Tool wear
+        \end{itemize}
+        \end{block}
+\end{frame}
+
+
+\begin{frame}{Key Parameters}
+    \begin{columns}
+    \column{0.5\textwidth}
+    \includegraphics[width=\textwidth]{milling_parameters.png}
+    \column{0.5\textwidth}
+    \begin{block}{Input Parameters}
+    \begin{itemize}
+    \item Spindle speed (710-2000 rpm)
+    \item Feed rate (56-315 mm/min)
+    \item Depth of cut (0.8-2.4 mm)
+    \item MWCNT wt.\% (1-3\%)
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Output Responses}
+    \begin{itemize}
+    \item Material Removal Rate (MRR)
+    \item Surface Roughness (Ra)
+    \item Cutting Force (Fc)
+    \end{itemize}
+    \end{block}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{TOPSIS Methodology}
+    \begin{block}{Technique for Order Preference by Similarity to Ideal Solution}
+    \begin{enumerate}
+    \item Normalize decision matrix:
+    \[ A_{ij} = \frac{b_{ij}}{\sqrt{\sum_{i=1}^{m} b_{ij}^2}} \]
+    \item Apply weights to criteria
+    \item Determine ideal (A+) and negative ideal (A-) solutions
+    \item Calculate separation measures:
+    \[ S^+ = \sqrt{\sum_{j=1}^{M} (x_{ij} - x_j^+)^2} \]
+    \[ S^- = \sqrt{\sum_{j=1}^{M} (x_{ij} - x_j^-)^2} \]
+    \item Calculate performance score:
+    \[ NC_i = \frac{S^-}{S^+ + S^-} \]
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Grasshopper Optimization Algorithm}
+    \begin{columns}
+    \column{0.5\textwidth}
+    \includegraphics[width=\textwidth]{grasshopper_behavior.png}
+    \column{0.5\textwidth}
+    \begin{itemize}
+    \item Inspired by grasshopper swarm behavior
+    \item Three life phases: egg, nymph, adult
+    \item Nymphs move slowly with small steps
+    \item Adults make long, abrupt movements
+    \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Grasshopper Optimization Algorithm}
+    \begin{block}{Mathematical Model}
+        \[ X_i = S_i + G_i + A_i \]
+        where:
+        \begin{itemize}
+        \item $S_i$: Social interaction
+        \item $G_i$: Gravity force
+        \item $A_i$: Wind advection
+        \end{itemize}
+        \end{block}
+\end{frame}
+
+\begin{frame}{GOA Equations}
+    \begin{block}{Social Interaction}
+    \[ S_i = \sum_{j=1,j\neq i}^{N} s(d_{ij})\hat{d}_{ij} \]
+    \[ s(r) = fe^{-r/l} - e^{-r} \]
+    where $f=1.5$, $l=0.5$ typically
+    \end{block}
+\end{frame}
+
+\begin{frame}{GOA Equations}
+    \begin{block}{Position Update}
+        \[ X_i^d = c\left(\sum_{j=1,j\neq i}^{N} c\frac{ub_d - lb_d}{2} s(|x_j^d - x_i^d|)\frac{x_j - x_i}{d_{ij}}\right) + \hat{T}_d \]
+        \[ c = c_{\text{max}} - l\frac{c_{\text{max}} - c_{\text{min}}}{L} \]
+        \end{block}
+\end{frame}
+
+\begin{frame}{Implementation Results}
+    \begin{block}{TOPSIS Scores for Experimental Data}
+    \begin{tabular}{ll}
+    \toprule
+    Experiment & Performance Score \\
+    \midrule
+    1 & 0.121 \\
+    2 & 0.503 \\
+    3 & 0.837 \\
+    4 & 0.030 \\
+    5 & 0.435 \\
+    6 & 0.752 \\
+    7 & 0.132 \\
+    8 & 0.279 \\
+    9 & 0.871 \\
+    \bottomrule
+    \end{tabular}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Implementation Results}
+    \begin{block}{Optimal Parameters Found}
+        \begin{itemize}
+        \item Spindle Speed: 1915.58 rpm
+        \item Feed Rate: 315.00 mm/min
+        \item Depth of Cut: 2.40 mm
+        \item MWCNT wt.\%: 1.00\%
+        \end{itemize}
+        \end{block}
+\end{frame}
+
+\begin{frame}{Convergence Behavior}
+    \begin{columns}
+    \column{0.6\textwidth}
+    \includegraphics[width=\textwidth]{goa_convergence.png}
+    \column{0.4\textwidth}
+    \begin{itemize}
+    \item Rapid initial improvement
+    \item Gradual refinement
+    \item Reaches stable solution
+    \item Final fitness: 2633.06
+    \end{itemize}
+    \end{columns}
+    
+    \begin{block}{Key Observations}
+    \begin{itemize}
+    \item GOA effectively explores parameter space
+    \item Combination of exploration and exploitation
+    \item Validates theoretical model
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Code Implementation Highlights}
+    \begin{block}{Fitness Calculation - Pseudocode}
+    \begin{enumerate}
+    \item \textbf{Function} calculate\_fitness(position):
+        \begin{enumerate}
+        \item Calculate predicted performance metrics:
+            \begin{enumerate}
+            \item $MRR = 0.5 \times position[0] \times position[1] \times position[2]$
+            \item $Ra = 3.0 - 0.001 \times position[0] + 0.01 \times position[1] - 0.1 \times position[3]$
+            \item $Fc = 50 - 0.01 \times position[0] + 0.05 \times position[1]$
+            \end{enumerate}
+        \item Normalize metrics:
+            \begin{enumerate}
+            \item $MRR_{norm} = MRR / 110.0$
+            \item $Ra_{norm} = Ra / 4.0$
+            \item $Fc_{norm} = Fc / 50.0$
+            \end{enumerate}
+        \item Return weighted sum: $0.4 \times MRR_{norm} + 0.3 \times (1-Ra_{norm}) + 0.3 \times (1-Fc_{norm})$
+        \end{enumerate}
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Code Implementation Highlights}
+    \begin{block}{Fitness Calculation}
+    \begin{lstlisting}[language=Python]
+    def calculate_fitness(self, pos):
+        # Calculate predicted performance metrics
+        mrr = 0.5 * pos[0] * pos[1] * pos[2]
+        ra = 3.0 - 0.001*pos[0] + 0.01*pos[1] - 0.1*pos[3]
+        fc = 50 - 0.01*pos[0] + 0.05*pos[1]
+        
+        # Normalize and apply weights
+        mrr_norm = mrr / 110.0
+        ra_norm = ra / 4.0
+        fc_norm = fc / 50.0
+        
+        return 0.4*mrr_norm + 0.3*(1-ra_norm) + 0.3*(1-fc_norm)
+    \end{lstlisting}
+    \end{block}
+\end{frame}
+
+
+% \begin{frame}[fragile]{GOA Implementation}
+%     \begin{block}{Position Update}
+%     \begin{lstlisting}[language=Python]
+%     def goa_optimization(self, n_grasshoppers=100, max_iter=50):
+%         # Initialize population
+%         grasshoppers = np.random.uniform(low=lower_bounds, 
+%                                        high=upper_bounds,
+%                                        size=(n_grasshoppers,4))
+        
+%         for iteration in range(max_iter):
+%             c = c_max - iteration*((c_max-c_min)/max_iter)
+            
+%             for i in range(n_grasshoppers):
+%                 S_i = np.zeros(4)
+%                 for j in range(n_grasshoppers):
+%                     if i != j:
+%                         distance = np.linalg.norm(grasshoppers[j]-grasshoppers[i])
+%                         unit_vector = (grasshoppers[j]-grasshoppers[i])/distance
+%                         s_r = 0.5*np.exp(-distance/1.5)-np.exp(-distance)
+%                         S_i += s_r * unit_vector  
+%                 new_pos = c * S_i + best_position
+%                 grasshoppers[i] = np.clip(new_pos, lower_bounds, upper_bounds)
+%     \end{lstlisting}
+%     \end{block}
+% \end{frame}
+
+\begin{frame}{GOA Implementation}
+    \begin{block}{Position Update - Pseudocode}
+    \begin{enumerate}
+    \item Initialize population of $n$ grasshoppers with random positions
+    \item For each iteration $t$ from 1 to $max\_iter$:
+        \begin{enumerate}
+        \item Calculate coefficient $c = c_{max} - t \cdot \frac{c_{max}-c_{min}}{max\_iter}$
+        \item For each grasshopper $i$:
+            \begin{enumerate}
+            \item Calculate social interaction $S_i = \sum_{j \neq i} s(d_{ij})\hat{d}_{ij}$
+            \item Where $s(r) = 0.5e^{-r/1.5} - e^{-r}$
+            \item Update position: $X_i^{new} = c \cdot S_i + X_{target}$
+            \item Constrain position within boundaries
+            \end{enumerate}
+        \item Update target (best) position if better solution found
+        \end{enumerate}
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+
+\begin{frame}{Experimental Validation}
+    \begin{columns}
+    \column{0.5\textwidth}
+    \includegraphics[width=\textwidth]{sem_results.png}
+    \column{0.5\textwidth}
+    \begin{itemize}
+    \item SEM analysis confirms results
+    \item Optimal parameters yield:
+    \begin{itemize}
+    \item High MRR
+    \item Low surface roughness
+    \item Moderate cutting force
+    \end{itemize}
+    \item Validates GOA effectiveness
+    \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Experimental Validation}
+    \begin{block}{Key Findings}
+        \begin{itemize}
+        \item MWCNT content significantly affects surface quality
+        \item Higher spindle speed reduces cutting force
+        \item Depth of cut has major impact on MRR
+        \end{itemize}
+        \end{block}
+\end{frame}
+
+\begin{frame}{Conclusions}
+    \begin{block}{Key Contributions}
+    \begin{itemize}
+    \item Successful implementation of TOPSIS-GOA hybrid
+    \item Demonstrated effectiveness for machining optimization
+    \item 0.441\% improvement over traditional TOPSIS
+    \item Validated with experimental results
+    \end{itemize}
+    \end{block}
+    
+    \begin{block}{Future Work}
+    \begin{itemize}
+    \item Extend to other machining processes
+    \item Incorporate additional constraints
+    \item Real-time adaptive optimization
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+    \Huge \textcolor{navyblue}{Thank You!}
+    
+    \vspace{0.5cm}
+    
+    \normalsize
+    \href{https://github.com/Uzo-Felix/Quant_Logistics/blob/main/TOPSIS_GOA.ipynb}{\textcolor{blue}{\underline{GitHub Link for Python Implementation}}}
+    
+    \vspace{0.3cm}
+    
+    \href{https://link.springer.com/article/10.1007/s41939-022-00126-9}{\textcolor{blue}{\underline{Link to Research Paper}}}
+    
+    \vspace{1cm}
+    
+    \end{center}
+    \end{frame}
+    
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Solid navy blue background
+        \fill[navyblue] (current page.north west) rectangle (current page.south east);
+        
+        % Centered logo
+        \node[anchor=center] at (current page.center) {
+            \includegraphics[height=4cm]{logo2.png}
+        };
+    \end{tikzpicture}
+    \end{frame}
+\end{document}
